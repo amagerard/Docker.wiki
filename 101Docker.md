@@ -31,16 +31,16 @@ Your home directory:`/home/teacher`
   
 ### 1.2.1  Change the name of the VM.  
 Modify or create the following files.  
-`vi /etc/hosts`  
+__`vi /etc/hosts`__  
 ```  
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
 192.168.60.55  docker.ol26modk.com  docker  
 ```  
-`vi /etc/hostname`  
+__`vi /etc/hostname`__  
 ```  
 docker  
 ```  
-`vi /etc/sysconfig/network`  
+__`vi /etc/sysconfig/network`__  
 ```  
 # Created by anaconda  
 networking=yes  
@@ -53,18 +53,18 @@ IP: 192.168.60.55/24
 Gateway: 192.168.60.254  
 Name Server: 192.168.90.41  
 Search domain: ol26modk.com  
-`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.55/24`  
-`nmcli con mod eth0 ipv4.gateway 192.168.60.254`  
-`nmcli con mod eth0 ipv4.dns 192.168.90.41`  
-`nmcli con mod eth0 ipv4.dns-search  ol26modk.com`  
+__`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.55/24`__  
+__`nmcli con mod eth0 ipv4.gateway 192.168.60.254`__  
+__`nmcli con mod eth0 ipv4.dns 192.168.90.41`__  
+__`nmcli con mod eth0 ipv4.dns-search  ol26modk.com`__  
 To read the configuration of the eth0 network.  
- `more /etc/NetworkManager/system-connections/eth0.nmconnection`  
+ __`more /etc/NetworkManager/system-connections/eth0.nmconnection`__  
  Apply the new network configuration.  
-  `ifconfig eth0 0.0.0.0`  
- `systemctl restart NetworkManager`  
+  __`ifconfig eth0 0.0.0.0`__  
+ __`systemctl restart NetworkManager`__  
  `ip a`  or `ifconfig`  
  Restart the Docker server.  
-`reboot`  
+__`reboot`__  
   
 ## 1.3 Docker installation.  
 The operating system is Red Hat 9.5  Enterprise.  
