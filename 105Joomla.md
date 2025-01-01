@@ -46,10 +46,10 @@ Create the network.
 ### 5.1.3 Each Joomla instance has its volume.  
 - vol_jla_wb_number.  
 - vol_jla_db_number.  
-Create these volumes.  
+__Create these volumes__.  
 ```  
 Select Volumes.  
-__Add volume__.  
+Add volume.  
 Name: vol_jla_wb_1  
 Create the volume.  
 Add the volume.  
