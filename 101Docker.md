@@ -52,7 +52,7 @@ Example:
 IP: __192.168.60.55/24__  
 Gateway: __192.168.60.254__  
 Name Server: __192.168.90.41__  
-Search domain: __ol26modk.com __   
+Search domain: __ol26modk.com__   
   
 __`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.55/24`__  
 __`nmcli con mod eth0 ipv4.gateway 192.168.60.254`__  
