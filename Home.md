@@ -11,15 +11,12 @@ For a Linux user, this is similar to an advanced chroot.
 |[1- Docker](./101Docker)|[2- Firewall](./102Firewall)|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|[5- Joomla](./105Joomla)|  
 |:---|:---|:---|:---|:---|  
 |[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)||  
-|  
 
 ### Ubuntu/Casaos.  
   
 |[1-Casaos ](./201Casaos)|[2- Portainer](./202Portainer)|[3- Drupal](./203Drupal)|[4- Joomla](./204Joomla)|[5-Wordpress](./205Wordpress)|  
 |:---|:---|:---|:---|:---|  
 |[6-Xwiki](./206Xwiki)|[7- Mediawiki](./207Mediawiki)|[8- Httpd](./208Httpd)||  
-
-
 
 
 ### Zimaos.  
