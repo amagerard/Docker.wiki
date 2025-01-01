@@ -95,7 +95,7 @@ I need a user and group without logging for permissions on volume.
   
 Create a `www-dock`  and `mysql-dock`  user without home and nologin.  
 By default user UIDs and group GIDs are limited to 999.  
-`vi /etc/login.defs`  
+__`vi /etc/login.defs`__  
 Modify the lines.  
 ```  
 SYS_UID_MAX            2010  
@@ -104,11 +104,11 @@ SYS_GID_MAX            2010
 `useradd --shell /usr/sbin/nologin  --system --uid 2001 --user-group --no-create-home  www-dock`  
 `useradd --shell /usr/sbin/nologin  --system --uid 2002 --user-group --no-create-home  mysql-dock`  
   
-`id  www-dock`  
+__`id  www-dock`__  
 ```  
 uid=2001(www-dock) gid=2001(www-dock) groupes=2001(www-dock)  
 ```  
-`id mysql-dock`  
+__`id mysql-dock`__  
 ```  
 uid=2002(mysql-dock) gid=2002(mysql-dock) groupes=2002(mysql-dock)  
 ```  
@@ -116,8 +116,8 @@ uid=2002(mysql-dock) gid=2002(mysql-dock) groupes=2002(mysql-dock)
 ## 1.4 Expand the var partition.  
 Each Docker Instance takes 500m disc space on the `var` partition.  
 To expand  the 4G disk space to 10G.  
-`lvdisplay /dev/vgl0/var`  
+__`lvdisplay /dev/vgl0/var`  
 `lvextend -L+6G /dev/vgl0/var`  
 `resize2fs /dev/vgl0/var`  
-`lvdisplay /dev/vgl0/var`  
+`lvdisplay /dev/vgl0/var`__  
   
