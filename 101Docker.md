@@ -58,12 +58,15 @@ __`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.55/24`__
 __`nmcli con mod eth0 ipv4.gateway 192.168.60.254`__  
 __`nmcli con mod eth0 ipv4.dns 192.168.90.41`__  
 __`nmcli con mod eth0 ipv4.dns-search  ol26modk.com`__  
+  
 To read the configuration of the eth0 network.  
  __`more /etc/NetworkManager/system-connections/eth0.nmconnection`__  
+  
  Apply the new network configuration.  
   __`ifconfig eth0 0.0.0.0`__  
  __`systemctl restart NetworkManager`__  
  __`ip a`__  or __`ifconfig`__  
+  
  Restart the Docker server.  
 __`reboot`__  
   
