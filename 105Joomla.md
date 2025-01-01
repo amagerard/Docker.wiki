@@ -157,8 +157,8 @@ services:
 ```  
 Certain parameters like Memory Limit, Upload_max_filesize, ... for joomla are defined in php.ini.  
   
-`mkdir -p /home/teacher/docker/files`  
-`vi /home/teacher/docker/files/php.ini`  
+__`mkdir -p /home/teacher/docker/files`__  
+__`vi /home/teacher/docker/files/php.ini`__  
 ```  
 memory_limit = 500M  
 upload_max_filesize = 500M  
@@ -168,7 +168,7 @@ max_execution_time = 30
 you can modify  `/home/teacher/docker/files/php.ini` but not delete it.  
   
 Installation.  
-`docker compose -f /home/teacher/joomla/instance_joomla_1.yaml  up `  
+__`docker compose -f /home/teacher/joomla/instance_joomla_1.yaml  up `__  
 Crtl+C to stop.  
   
 Information.  
@@ -181,7 +181,7 @@ and `33771` by  `33772`.
 On portainer, by default the volumes are marked Unused.  
   
 Launch Portainer.  
-`http://192.168.60.55:9000`  
+__`http://192.168.60.55:9000`__  
   
 Click on Environments Local.  
   
@@ -221,7 +221,7 @@ Example:
 The `net_jla_1` gateway is `172.18.0.1/16`.  
 Network interface is `net_jla_1`.  
   
-`ifconfig`  
+__`ifconfig`__  
 ```  
 net_jla_1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500  
         inet 172.18.0.1  netmask 255.255.0.0  broadcast 172.18.255.255  
@@ -234,15 +234,15 @@ net_jla_1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
   
   
 Add rules on firewall.  
-`iptables -t nat -A POSTROUTING ! -o net_jla_1  -s 172.18.0.0/16 -j MASQUERADE`  
-`ufw route allow in on net_jla_1 out on eth0  to any  from any`  
-`ufw allow in from any to any port 8081`  
+__`iptables -t nat -A POSTROUTING ! -o net_jla_1  -s 172.18.0.0/16 -j MASQUERADE`__  
+__`ufw route allow in on net_jla_1 out on eth0  to any  from any`__  
+__`ufw allow in from any to any port 8081`__  
   
 The  postrouting iptable rule disappears after restarting the server.  
 The solution is to add the rule in crontab.  
 Add  postrouting iptable   in `/opt/docker/postrouting_sh`.  
   
-`vi /opt/docker/postrouting_sh`.  
+__`vi /opt/docker/postrouting_sh`__.  
 ```  
 iptables -t nat -A POSTROUTING ! -o net_jla_1  -s 172.18.0.0/16 -j MASQUERADE  
 ```  
@@ -251,14 +251,14 @@ Don't forget to delete line  if you no longer use this iptable rule.
 Information:  
 To delete an iptable postrouting rule without reboot.  
 Postrouting line number.  
-`iptables --list -v --line-numbers -t nat`  
+__`iptables --list -v --line-numbers -t nat`__  
 Remove rule  ( 1 is the line number).  
-`iptables -t nat  -D  POSTROUTING  1`  
+__`iptables -t nat  -D  POSTROUTING  1`__  
   
   
 ### 5.5.2 First access Joomla.  
   
-`http://192.168.60.55:8081`  
+__`http://192.168.60.55:8081`__  
   
 Select language : `English`  
 Setup Site Name : `mybeautifulweb`  
@@ -281,5 +281,5 @@ Password: `your password`
 Joomla is ready.  
   
 To return to the administrator page.  
-`http://192.168.60.55:8081/administrator`  
+__`http://192.168.60.55:8081/administrator`__  
   
