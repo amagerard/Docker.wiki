@@ -32,7 +32,7 @@ __Containers will be created from the docker compose command line.__
   
 ### 5.1.2 Each Joomla instance has its network.  
 - net_jla_number.  
-Create `net_jla_1`.  
+__Create `net_jla_1`__.  
 ```  
 Select Networks.  
 Add network.  
@@ -49,7 +49,7 @@ Create the network.
 Create these volumes.  
 ```  
 Select Volumes.  
-Add volume.  
+__Add volume__.  
 Name: vol_jla_wb_1  
 Create the volume.  
 Add the volume.  
