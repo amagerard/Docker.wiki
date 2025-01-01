@@ -18,7 +18,7 @@ The VM Docker is a TemplateVM clone.
 See the installation of [TemplateVM](../../TemplateVM/wiki/01Installation).  
 Server with GUI is installed (`dnf groupinstall "Server with GUI"`).  
 The status of selinux is `permissive`.  
-`vi /etc/crontab`  
+__`vi /etc/crontab`__  
 ```  
 @reboot root setenforce 0  
 ```  
