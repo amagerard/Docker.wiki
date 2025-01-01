@@ -54,10 +54,10 @@ Check if `net.ipv4.ip_forward = 1`.
 __`sysctl net.ipv4.ip_forward`__  
   
 Add these rules to the firewall.  
-__```  
+```  
 ufw allow in from 172.16.0.0/12 to 172.16.0.12/12  
 ufw allow out from 172.16.0.0/12 to 172.16.0.12/12  
-```__ 
+``` 
 ## 2.4 Nat rules.  
   
 I need to activate a single iptable rules by network  for postrousting.  
