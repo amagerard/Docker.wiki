@@ -47,7 +47,7 @@ Search for the latest version of Portainer-ce.
 At 1 December 2024 this is version 2.21.0.  
 2.21 is the first Long Term Support, or "LTS", release of Portainer.  
   
-`docker run -d -p 8000:8000 -p 9000:9000 -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:2.21.0`  
+__`docker run -d -p 8000:8000 -p 9000:9000 -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:2.21.0`__  
   
 ## 3.4 Launch the URL with your browser.  
 Add this rule to the firewall.  
