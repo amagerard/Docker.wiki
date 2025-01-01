@@ -22,7 +22,7 @@ __`touch /etc/docker/daemon.json`
 }  
 ```  
 ## 2.2 Remove iptables rules.  
-Remove iptables rules and open firewall..  
+Remove iptables rules and open firewall.  
 ```  
 iptables -F  
 iptables -X  
