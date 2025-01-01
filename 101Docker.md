@@ -69,9 +69,9 @@ __`reboot`__
 ## 1.3 Docker installation.  
 The operating system is Red Hat 9.5  Enterprise.  
 __`dnf -y install dnf-plugins-core` 
-`dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo`  
+`dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo`__  
   
-`dnf update`  
+__`dnf update`  
 `dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`  
 `systemctl start docker`  
 `systemctl enable  docker`__  
