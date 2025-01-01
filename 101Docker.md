@@ -45,7 +45,6 @@ __`vi /etc/sysconfig/network`__
 networking=yes  
 HOSTNAME=docker.ol26modk.com  
 ```  
-  
 ### 1.2.2 Change network in static mode.  
 Example:  
 IP: __192.168.60.55/24__  
