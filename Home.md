@@ -12,4 +12,12 @@ For a Linux user, this is similar to an advanced chroot.
 |:---|:---|:---|:---|:---|  
 |[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)||  
 |[Casaos](./201Casaos)|[Zimaos](./301Zimaos)|  
+
+
+### Zimaos.  
+  
+|[1-Zimaos ](./301Casaos)|[2- Portainer](./302Portainer)|[3- Drupal](./303Drupal)|[4- Joomla](./304Joomla)|[5-Wordpress](./305Wordpress)|  
+|:---|:---|:---|:---|:---|  
+|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)||  
+|[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
