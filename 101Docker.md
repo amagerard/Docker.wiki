@@ -82,8 +82,8 @@ See the docker version.
 Docker version 27.3.1, build ce12230  
 ```  
 Add your user to the docker group.  
-`usermod -aG docker  <username>`  
-`id <username>`  
+__`usermod -aG docker  <username>`  
+`id <username>`__  
 ```  
 uid=1000(<username>) gid=1000(<username>) groupes=1000(<username>),980(docker)  
 ```  
