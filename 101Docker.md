@@ -68,22 +68,22 @@ __`reboot`__
   
 ## 1.3 Docker installation.  
 The operating system is Red Hat 9.5  Enterprise.  
-`dnf -y install dnf-plugins-core`  
+__`dnf -y install dnf-plugins-core` 
 `dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo`  
   
 `dnf update`  
 `dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`  
 `systemctl start docker`  
-`systemctl enable  docker`  
+`systemctl enable  docker`__  
   
 See the docker version.  
-`docker --version`  
+__`docker --version`__  
 ```  
 Docker version 27.3.1, build ce12230  
 ```  
 Add your user to the docker group.  
-__`usermod -aG docker  <username>`  
-`id <username>`__  
+__`usermod -aG docker teacher`  
+`id teacher`__  
 ```  
 uid=1000(<username>) gid=1000(<username>) groupes=1000(<username>),980(docker)  
 ```  
