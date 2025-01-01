@@ -49,10 +49,11 @@ HOSTNAME=docker.ol26modk.com
   
 ### 1.2.2 Change network in static mode.  
 Example:  
-IP: 192.168.60.55/24  
-Gateway: 192.168.60.254  
-Name Server: 192.168.90.41  
-Search domain: ol26modk.com  
+IP: __192.168.60.55/24__  
+Gateway: __192.168.60.254__  
+Name Server: __192.168.90.41__  
+Search domain: __ol26modk.com __   
+  
 __`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.55/24`__  
 __`nmcli con mod eth0 ipv4.gateway 192.168.60.254`__  
 __`nmcli con mod eth0 ipv4.dns 192.168.90.41`__  
