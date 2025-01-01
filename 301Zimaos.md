@@ -9,7 +9,6 @@
   
   
   
-  
 #  1. Zimaos.  
   
 Zimaos wants to be a personal cloud operating system.  
@@ -21,19 +20,12 @@ I do not recommend modifying with the command line.
 This procedure is based on this example.  
   
 Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.3.1-beta1`  
-This version is compatible with my Casaos yaml scripts.  
+Zimaos version `1.2.5`.
+Zimaos version: `1.3.1-beta1`. 
   
 ## 1.1 Zimaos  installation.  
 `https://github.com/IceWhaleTech/ZimaOS`.  
-  
-For me all zimaos versions are beta.  
-  
-Zimaos version 1.2.5 is compatible with my Casaos yaml scripts.  
-From Zimaos version 1.3, to 1.3.0.2  you have to change the url of the application icon and the title of the instance.  
-Why?  
-It's Beta.  
-  
+ 
 Please follow the creation of the USB key with BalenaEtcher under Ubuntu  
 or Debian with gui.  
   
