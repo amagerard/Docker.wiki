@@ -28,7 +28,6 @@ This procedure is based on this example.
 Docker server ip :`192.168.60.55/24`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
-  
 ### 1.2.1  Change the name of the VM.  
 Modify or create the following files.  
 __`vi /etc/hosts`__  
