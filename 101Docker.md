@@ -101,8 +101,8 @@ Modify the lines.
 SYS_UID_MAX            2010  
 SYS_GID_MAX            2010  
 ```  
-`useradd --shell /usr/sbin/nologin  --system --uid 2001 --user-group --no-create-home  www-dock`  
-`useradd --shell /usr/sbin/nologin  --system --uid 2002 --user-group --no-create-home  mysql-dock`  
+__`useradd --shell /usr/sbin/nologin  --system --uid 2001 --user-group --no-create-home  www-dock`  
+`useradd --shell /usr/sbin/nologin  --system --uid 2002 --user-group --no-create-home  mysql-dock`__  
   
 __`id  www-dock`__  
 ```  
