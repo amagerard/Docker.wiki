@@ -114,7 +114,6 @@ __`id mysql-dock`__
 ```  
 uid=2002(mysql-dock) gid=2002(mysql-dock) groupes=2002(mysql-dock)  
 ```  
-  
 ## 1.4 Expand the var partition.  
 Each Docker Instance takes 500m disc space on the `var` partition.  
 To expand  the 4G disk space to 10G.  
