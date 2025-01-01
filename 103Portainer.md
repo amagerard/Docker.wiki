@@ -36,12 +36,7 @@ It is Portainer that uses port 9000.
   
 This procedure is based on this example.  
   
-Docker server ip : &nbsp;&nbsp;`192.168.60.55/24`  
-Gateway: `192.168.60.254`  
-Domain: `ol26modk.com`  
-Docker Server name: `docker.ol26modk.com`  
-DNS Server IP : `192.168.90.41`  
-DNS Server Name: `dns1.ol26modk.com`  
+Docker server ip :`192.168.60.55/24`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
   
