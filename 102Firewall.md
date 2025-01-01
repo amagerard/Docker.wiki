@@ -58,7 +58,7 @@ Add these rules to the firewall.
 ufw allow in from 172.16.0.0/12 to 172.16.0.12/12  
 ufw allow out from 172.16.0.0/12 to 172.16.0.12/12  
 ```  
-## 2.4 Nat rule.  
+## 2.4 Nat rules.  
   
 I need to activate a single iptable rules by network  for postrousting.  
 I can write the rule and apply it, but this rule disappears at each restart of the server.  
