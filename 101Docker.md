@@ -63,7 +63,7 @@ To read the configuration of the eth0 network.
  Apply the new network configuration.  
   __`ifconfig eth0 0.0.0.0`__  
  __`systemctl restart NetworkManager`__  
- `ip a`  or `ifconfig`  
+ __`ip a`__  or __`ifconfig`__  
  Restart the Docker server.  
 __`reboot`__  
   
