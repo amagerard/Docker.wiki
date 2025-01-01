@@ -58,9 +58,9 @@ Create the volume.
 ```  
 ### 5.1.4 Information.  
 Command lines to create the netwok and volumes without portainer.  
-`docker network create --opt com.docker.network.bridge.name=net_jla_1  net_jla_1`  
-`docker volume create vol_jla_wb_1`  
-`docker volume create vol_jla_db_1`  
+__`docker network create --opt com.docker.network.bridge.name=net_jla_1  net_jla_1`__  
+__`docker volume create vol_jla_wb_1`__  
+__`docker volume create vol_jla_db_1`__  
   
 ## 5.2 Give permissions to www-dock and mysql-dock for volumes.  
 `chown -R www-dock:www-dock /var/lib/docker/volumes/vol_jla_wb_1`  
