@@ -16,6 +16,9 @@ Fortunately there is a free community version  Portainer CE.
 `https://docs.portainer.io/start/install-ce/server/docker`  
   
 ## 3.2 Check these ports are unused.  
+
+You can only install a container if its port is free.  
+  
 - port 9000.  
 - ports 8081 to 8089.  
 - port 33771 to 33779.  
