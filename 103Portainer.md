@@ -122,7 +122,7 @@ Example:
 Drupal needs the drupal and mariadb volume.  
 App gives `dpl` (3 characters) for Drupal.  
 Type gives wb for html and db for database.  
-Number is instance 1 for drupal.  (
+Number is instance 1 for drupal.  
 `vol_dpl_wb_1` is container 1 for Drupal html.  
 `vol_dpl_db_1` is container 1 for Drupal database.  
 The 2 containers number 1 are together.  
