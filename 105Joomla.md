@@ -63,7 +63,7 @@ Command lines to create the netwok and volumes without portainer.
 `docker volume create vol_jla_db_1`  
   
 ## 5.2 Give permissions to www-dock and mysql-dock for volumes.  
-`chown -R www-dock:www-dock /var/lib/docker/volumes/vol_jla_wb_1` 
+`chown -R www-dock:www-dock /var/lib/docker/volumes/vol_jla_wb_1`   
 `chown -R mysql-dock:mysql-dock /var/lib/docker/volumes/vol_jla_db_1`  
   
   
