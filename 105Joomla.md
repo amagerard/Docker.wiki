@@ -258,7 +258,7 @@ Remove rule  ( 1 is the line number).
   
 ### 5.5.2 First access Joomla.  
   
-__`http://192.168.60.55:8081`__  
+`http://192.168.60.55:8081`  
   
 Select language : `English`  
 Setup Site Name : `mybeautifulweb`  
