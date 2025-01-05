@@ -168,7 +168,7 @@ max_execution_time = 30
 you can modify  `/home/teacher/docker/files/php.ini` but not delete it.  
   
 Installation.  
-__`docker compose -f /home/teacher/joomla/instance_joomla_1.yaml  up `__  
+`docker compose -f /home/teacher/joomla/instance_joomla_1.yaml  up `  
 Crtl+C to stop.  
   
 Information.  
