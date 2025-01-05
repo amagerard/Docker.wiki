@@ -197,7 +197,7 @@ This is not really a solution but it solves my problem.
 `chown -R www-dock:www-dock /var/lib/docker/volumes/vol_dpl_wb_1`  
   
   
-## 4.6 Launch Drupal.  
+## 4.6 Open Drupal.  
   
 ### 4.6.1  Firewall.  
 Find your interface for network `net_dpl_1`.  
