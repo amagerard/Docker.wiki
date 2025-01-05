@@ -113,7 +113,7 @@ services:
         restart: always  
         volumes:  
             - /var/lib/docker/volumes/vol_dpl_wb_1/_data:/var/www/html #  create volume from portainer and change  n of vol_dpl_wb_n  
-        user: 2001:2001  ## www-dock gid  
+        user: 2001:2001  ## www-dock (uid:gid) 
         devices: []  
         cap_add: []  
         network_mode: net_dpl_1  # create with portainer, change n of net_dpl_n  
@@ -137,7 +137,7 @@ services:
         restart: always  
         volumes:  
             - /var/lib/docker/volumes/vol_dpl_db_1/_data:/var/lib/mysql   ## create volume from portainer and change  n of vol_dpl_db_n  
-        user: 2002:2002  ## mysql-dock gid  
+        user: 2002:2002  ## mysql-dock (uid:gid)
         devices: []  
         cap_add: []  
         network_mode: net_dpl_1 # create network  from portainer and change  n of net_dpl_1  
