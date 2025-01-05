@@ -71,10 +71,10 @@ The administration of containers with Docker is command line.
 All command lines start with Docker ....  
   
 I use the Portainer application only for:  
-- start, stop, edit, remove a container.  
+- Start, stop, edit, remove a container.  
 - Remove Images.  
-- create or remove  networks.  
-- create or remove volumes.  
+- Create or remove  networks.  
+- Create or remove volumes.  
   
   
 ## 3.6 Naming convention.  
