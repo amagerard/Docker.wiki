@@ -192,7 +192,7 @@ Click on `Replace`.
   
   
 ## 4.5 Give permissions to www-dock  for volumes.  
-I don't know why portainer creates the files with root permissions.  
+I don't know why Portainer creates the files with root permissions.  
 This is not really a solution but it solves my problem.  
 `chown -R www-dock:www-dock /var/lib/docker/volumes/vol_dpl_wb_1`  
   
