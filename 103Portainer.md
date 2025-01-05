@@ -25,13 +25,11 @@ Portainer uses ports 8000, 9000 and 9443.
 ```  
 tcp        0      0 0.0.0.0:8082            0.0.0.0:*             LISTEN      1669/docker-proxy  
 tcp        0      0 0.0.0.0:8081            0.0.0.0:*             LISTEN      1679/docker-proxy  
-tcp        0      0 0.0.0.0:9443            0.0.0.0:*             LISTEN      1715/docker-proxy  
-tcp        0      0 0.0.0.0:9000            0.0.0.0:*             LISTEN      1687/docker-proxy  
 tcp        0      0 0.0.0.0:33772           0.0.0.0:*             LISTEN      1642/docker-proxy  
 tcp        0      0 0.0.0.0:33771           0.0.0.0:*             LISTEN      1663/docker-proxy  
 ```  
-In this example, these  ports 8081, 8082, 9000, 9443, 33771 and  33772 are used.  
-It is Portainer that uses port 9000.  
+In this example, these  ports 8081, 8082, 33771 and  33772 are used.  
+  
   
 ## 3.3 Portainer installation.  
   
