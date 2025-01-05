@@ -158,7 +158,7 @@ services:
 Certain parameters like Memory Limit, Upload_max_filesize, ... for joomla are defined in php.ini.  
   
 `mkdir -p /home/teacher/docker/files`  
-__`vi /home/teacher/docker/files/php.ini`__  
+`vi /home/teacher/docker/files/php.ini`  
 ```  
 memory_limit = 500M  
 upload_max_filesize = 500M  
