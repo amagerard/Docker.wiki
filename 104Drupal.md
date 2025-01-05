@@ -258,9 +258,9 @@ Port number: `33771`
 Save and continue.  
   
 Site name: `mybeautifulweb`  
-site email addres: `as you want`  
-username: `as you want`  
-password: `as you want`  
+Site email addres: `as you want`  
+Username: `as you want`  
+Password: `as you want`  
 Confirm password: `as you want`  
 Save and continue.  
   
