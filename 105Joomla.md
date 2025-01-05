@@ -251,9 +251,9 @@ Don't forget to delete line  if you no longer use this iptable rule.
 Information:  
 To delete an iptable postrouting rule without reboot.  
 Postrouting line number.  
-__`iptables --list -v --line-numbers -t nat`__  
+`iptables --list -v --line-numbers -t nat`  
 Remove rule  ( 1 is the line number).  
-__`iptables -t nat  -D  POSTROUTING  1`__  
+`iptables -t nat  -D  POSTROUTING  1`  
   
   
 ### 5.5.2 First access Joomla.  
