@@ -242,7 +242,7 @@ The  postrouting iptable rule disappears after restarting the server.
 The solution is to add the rule in crontab.  
 Add  postrouting iptable   in `/opt/docker/postrouting_sh`.  
   
-__`vi /opt/docker/postrouting_sh`__.  
+vi /opt/docker/postrouting_sh`.  
 ```  
 iptables -t nat -A POSTROUTING ! -o net_jla_1  -s 172.18.0.0/16 -j MASQUERADE  
 ```  
