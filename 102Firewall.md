@@ -61,6 +61,7 @@ ufw allow out from 172.16.0.0/12 to 172.16.0.12/12
 ## 2.4 Nat rules.  
   
 I need to activate a single iptable rules by network  for postrousting.  
+I don't want to use ufw's before.rules.  
 I can write the rule and apply it, but this rule disappears at each reboot of the server.  
 My solution is to create a file that will start each reboot of the server.  
 __`mkdir /opt/docker`__  
