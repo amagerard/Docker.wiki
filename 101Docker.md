@@ -22,6 +22,8 @@ __`vi /etc/crontab`__
 ```  
 @reboot root setenforce 0  
 ```  
+reboot thé server to apply.  
+
 ## 1.2 Network configuration.  
 This procedure is based on this example.  
   
