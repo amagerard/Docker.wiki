@@ -28,7 +28,7 @@ Click on Environments Local.
 ### 5.1.1 Each Joomla instance has its container.  
 - cnt_jla_wb_number.  
 - cnt_jla_db_number.  
-__Containers will be created from the docker compose command line.__  
+Containers will be created from the docker compose command line.  
   
 ### 5.1.2 Each Joomla instance has its network.  
 - net_jla_number.  
