@@ -89,7 +89,7 @@ Add your user to the docker group.
 __`usermod -aG docker teacher`  
 `id teacher`__  
 ```  
-uid=1000(<username>) gid=1000(<username>) groupes=1000(<username>),980(docker)  
+uid=1000(<username>) gid=1000( teacher) groupes=1000(teacher),980(docker)  
 ```  
 Docker gives  default permissions on volumes gid 33 for html and gid 999 for mysql.  
 They are not the same gid  for Red Hat.  
