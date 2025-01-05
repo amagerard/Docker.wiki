@@ -80,7 +80,7 @@ I use the Portainer application only for:
 ## 3.6 Naming convention.  
   
 This is my naming agreement.  
-If you have several containers, it's very difficult for me to navigate.  
+If I have several containers, it's very difficult for me to navigate.  
   
 ### 3.6.1 Containers' name.  
 The name will be of the form `cnt_ [app] _ [type] _ [number]`  
