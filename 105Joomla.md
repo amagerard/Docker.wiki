@@ -181,7 +181,7 @@ and `33771` by  `33772`.
 On portainer, by default the volumes are marked Unused.  
   
 Launch Portainer.  
-__`http://192.168.60.55:9000`__  
+`http://192.168.60.55:9000`  
   
 Click on Environments Local.  
   
