@@ -19,7 +19,7 @@ Your home directory:`/home/teacher`
   
 ## 7.1 Create Network and Volumes with Portainer.  
   
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.55:9000`  
   
 Click on Environments Local.  
@@ -67,7 +67,7 @@ The user is `0:0` (uid,gid) root.  for `/var/lib/docker/volumes/vol_xki_wb_1`.
 `chown -R mysql-dock:mysql-dock /var/lib/docker/volumes/vol_xki_db_1`  
   
 ## 7.3 Install Xwiki with a yaml script.  
-logging with your username.  
+Logging with your username.  
 `mkdir /home/teacher/xwiki`  
 `vi /home/teacher/xwiki/instance_xwiki_1.yaml`  
 ```  
@@ -189,7 +189,7 @@ Otherwise, after waiting 3 minutes ,you stop the containers with `Ctrl + C`.
 ## 7.4 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.55:9000`  
   
 Click on Environments Local.  
@@ -221,7 +221,7 @@ Click on `Deploy the container`.
 Click on `Replace`.  
   
   
-## 7.5 Launch Xwiki.  
+## 7.5 Open Xwiki.  
   
 ### 7.5.1  Firewall.  
 Find your interface for network `net_xki_1`.  
