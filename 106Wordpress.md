@@ -71,7 +71,7 @@ Command lines to create the netwok and volumes without portainer.
   
   
 ## 6.3  Install Wordpress with a yaml script.  
-logging with your username.  
+Logging with your username.  
 `mkdir /home/teacher/wordpress`  
 `vi /home/teacher/wordpress/instance_wordpress_1.yaml`  
 ```  
@@ -166,7 +166,7 @@ and `33771` by  `33772`.
 ## 6.4 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.55:9000`  
   
 Click on Environments Local.  
@@ -198,7 +198,7 @@ Click on `Deploy the container`.
 Click on `Replace`.  
   
   
-## 6.5 Launch Wordpress.  
+## 6.5 Open Wordpress.  
   
 ### 6.5.1  Firewall.  
 Find your interface for network `net_wps_1`.  
