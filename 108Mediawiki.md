@@ -19,7 +19,7 @@ Your home directory:`/home/teacher`
   
 ## 8.1 Create Network and Volumes with Portainer.  
   
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.55:9000`  
   
 Click on Environments Local.  
@@ -71,7 +71,7 @@ Command lines to create the netwok and volumes without portainer.
   
   
 ## 8.3 Edit a yaml script for Mediawiki.  
-logging with your username.  
+Logging with your username.  
 `mkdir /home/teacher/mediawiki`  
 `vi /home/teacher/mediawiki/instance_mediawiki_1.yaml`  
 ```  
@@ -330,7 +330,7 @@ Stop Mediawiki containers.
   
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.55:9000`  
   
 Click on Environments Local.  
