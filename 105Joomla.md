@@ -212,7 +212,7 @@ Click on `Deploy the container`.
 Click on `Replace`.  
   
   
-## 5.5 Launch Joomla.  
+## 5.5 Open Joomla.  
   
 ### 5.5.1  Firewall.  
 Find your interface for network `net_jla_1`.  
