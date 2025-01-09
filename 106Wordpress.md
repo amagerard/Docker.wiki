@@ -20,7 +20,7 @@ Your home directory:`/home/teacher`
   
 ## 6.1 Create Network and Volumes with Portainer.  
   
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.55:9000`  
   
 Click on Environments Local.  
