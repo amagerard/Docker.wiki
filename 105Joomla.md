@@ -281,5 +281,5 @@ Password: `your password`
 Joomla is ready.  
   
 To return to the administrator page.  
-__`http://192.168.60.55:8081/administrator`__  
+`http://192.168.60.55:8081/administrator`  
   
