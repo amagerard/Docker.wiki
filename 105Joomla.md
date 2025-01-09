@@ -234,9 +234,9 @@ net_jla_1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
   
   
 Add rules on firewall.  
-__`iptables -t nat -A POSTROUTING ! -o net_jla_1  -s 172.18.0.0/16 -j MASQUERADE`__  
-__`ufw route allow in on net_jla_1 out on eth0  to any  from any`__  
-__`ufw allow in from any to any port 8081`__  
+`iptables -t nat -A POSTROUTING ! -o net_jla_1  -s 172.18.0.0/16 -j MASQUERADE`  
+`ufw route allow in on net_jla_1 out on eth0  to any  from any`  
+`ufw allow in from any to any port 8081`  
   
 The  postrouting iptable rule disappears after restarting the server.  
 The solution is to add the rule in crontab.  
