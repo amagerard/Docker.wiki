@@ -68,7 +68,7 @@ Command lines to create the netwok and volumes without portainer.
   
   
 ## 5.3 Install Drupal with  a  yaml script.  
-logging with your username.  
+Logging with your username.  
 `mkdir   /home/teacher/joomla`  
 `vi /home/teacher/joomla/instance_joomla_1.yaml`  
   
@@ -180,7 +180,7 @@ and `33771` by  `33772`.
 ## 5.4 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.55:9000`  
   
 Click on Environments Local.  
