@@ -63,7 +63,7 @@ At the left you have:
   
 I use the Portainer application only for:  
 - start, stop, edit, remove a container.  
-- Remove Images.  
+- remove Images.  
 - create or remove  networks.  
 - create or remove volumes.  
   
