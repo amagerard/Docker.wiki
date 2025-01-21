@@ -14,12 +14,12 @@ Xwiki is a collaborative platform and written in Java.
 This procedure is based on this example.  
   
 Ubuntu ip :   `192.168.60.8/24`  
-Casaos version: `v0.4.14`  
+Casaos version: `v0.4.15`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
   
 ## 6.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
@@ -114,7 +114,7 @@ services:
             - /var/lib/docker/volumes/vol_xki_wb_1/_data:/usr/local/xwiki # create volume from portainer and change  n of vol_xki_wb_n  
         devices: []  
         cap_add: []  
-        network_mode: net_xki_1 # create network  from portainer and change  n of net_xki_1  
+        network_mode: net_xki_1 # create network  from portainer and change  n of net_xki_n  
         privileged: false  
     xwikidb:  
         cpu_shares: 90  
@@ -179,7 +179,7 @@ grant all privileges on *.* to xwiki@'%' identified by 'xwiki'
 ```  
   
 ### 6.2.1 Upload init.sql.  
-Launch Zimaos.  
+Open Casaos.  
 `http://192.168.60.8`.  
   
 Click on File icon.  
@@ -198,7 +198,7 @@ you can modify  `init.sql` but not delete it.
   
 ### 6.2.2 install Xwiki.  
   
-Launch casaos.  
+Open casaos.  
 `http://192.168.60.8`  
 Click on the "+" which is located in the middle right of the browser web page.  
 install a customized app.  
@@ -214,7 +214,7 @@ Install.
 ## 6.3 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
