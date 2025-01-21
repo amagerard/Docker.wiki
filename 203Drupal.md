@@ -15,13 +15,13 @@ It is possible to create, manage and easily modify a website.
 This procedure is based on this example.  
   
 Ubuntu ip :   `192.168.60.8/24`  
-Casaos version: `v0.4.14`  
+Casaos version: `v0.4.15`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
   
   
 ## 3.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
@@ -80,7 +80,7 @@ services:
     drupal:  
         cpu_shares: 90  
         command: []  
-        container_name: cnt_dpl_wb_1  ## change   n  of cnt_dpl_wb_n  
+        container_name: cnt_dpl_wb_1  ## change n of cnt_dpl_wb_n  
         depends_on:  
             drupaldb:  
                 condition: service_started  
@@ -129,7 +129,7 @@ services:
             - /var/lib/docker/volumes/vol_dpl_db_1/_data:/var/lib/mysql   ## create volume from portainer and change  n of vol_dpl_db_n  
         devices: []  
         cap_add: []  
-        network_mode: net_dpl_1 # create network  from portainer and change  n of net_dpl_1  
+        network_mode: net_dpl_1 # create network  from portainer and change  n of net_dpl_n  
         privileged: false  
   
 x-casaos:  
@@ -145,7 +145,7 @@ x-casaos:
     title:  
         custom: drupal_1 ## change  n  of drupal_n  
 ```  
-Launch casaos .  
+Open casaos .  
 `http://192.168.60.8`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
@@ -168,7 +168,7 @@ and `33771` by  `33772`.
 On portainer, by default the volumes are marked Unused.  
 This is a problem for Drupal.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
