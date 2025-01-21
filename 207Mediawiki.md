@@ -322,7 +322,7 @@ Click on `Deploy the container`.
 Click on `Replace`.  
   
 ### 7.8 Open Mediawiki.  
-http://192.168.60.8:8081  
+`http://192.168.60.8:8081`  
   
 Log in `adminwiki`.  
   
