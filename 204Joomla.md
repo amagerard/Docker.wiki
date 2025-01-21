@@ -13,12 +13,12 @@ It is possible to create, manage and easily modify a website.
 This procedure is based on this example.  
   
 Ubuntu ip :   `192.168.60.8/24`  
-Casaos version: `v0.4.14`  
+Casaos version: `v0.4.15`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
   
 ## 4.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
@@ -114,7 +114,7 @@ services:
             - /DATA/Documents/docker/files/php.ini:/usr/local/etc/php/php.ini # upload  php.ini file  before  on /DATA/Documents/docker/files/  from Casaos GUI  
         devices: []  
         cap_add: []  
-        network_mode: net_jla_1 # create network  from portainer and change  n of net_jla_1  
+        network_mode: net_jla_1 # create network  from portainer and change  n of net_jla_n  
         privileged: false  
     joomladb:  
         cpu_shares: 90  
@@ -184,7 +184,7 @@ you can modify  `php.ini` but not delete it.
   
 ### 4.2.2 install Joomla.  
   
-Launch casaos.  
+Open casaos.  
 `http://192.168.60.8`  
 Click on the "+" which is located in the middle right of the browser web page.  
 install a customized app.  
@@ -205,7 +205,7 @@ and `33771` by  `33772`.
 ## 4.3 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
