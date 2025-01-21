@@ -21,7 +21,7 @@ Casaos only accepts icons with png extension.
 This procedure is based on this example.  
   
 Ubuntu ip :   `192.168.60.8/24`  
-Casaos version: `v0.4.14`  
+Casaos version: `v0.4.15`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
   
@@ -41,7 +41,7 @@ wget -c https://www.apache.org/logos/res/httpd/httpd-pb.png -O  logo-httpd.png
 ```  
 ### 8.1.2 Uploads icons.  
   
-Launch Casaos.  
+Open Casaos.  
 `http://192.168.60.8`.  
   
 Click on File icon.  
@@ -113,7 +113,7 @@ x-casaos:
         custom: icon-httpd  
 ```  
   
-Launch Casaos.  
+Open Casaos.  
 `http://192.168.60.8`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
@@ -126,7 +126,7 @@ Submit.
 OK and  OK.  
 Install.  
   
-Launch httpd.  
+Open httpd.  
 `http://192.168.60.8:9090`.  
   
   
