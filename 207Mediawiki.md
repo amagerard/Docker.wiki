@@ -14,12 +14,12 @@ MediaWiki is a wiki engine for the web.
 This procedure is based on this example.  
   
 Ubuntu ip :   `192.168.60.8/24`  
-Casaos version: `v0.4.14`  
+Casaos version: `v0.4.15`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
   
 ## 7.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
@@ -108,11 +108,11 @@ services:
             #- /DATA/Documents/docker/files/mediawiki_1/LocalSettings.php:/var/www/html/LocalSettings.php # upload newly created LocalSettings.php in the folder/DATA/Documents/docker/files/mediawiki_1/ and remove the "#"  
         devices: []  
         cap_add: []  
-        network_mode: net_mki_1 # create network  from portainer and change  n of net_mki_1  
+        network_mode: net_mki_1 # create network  from portainer and change  n of net_mki_n  
         privileged: false  
     mediawikidb:  
         cpu_shares: 90  
-        container_name: cnt_mki_db_1  ## change  n  of cnt_mki_db_n  
+        container_name: cnt_mki_db_1  # change  n  of cnt_mki_db_n  
         command: []  
         deploy:  
             resources:  
@@ -167,7 +167,7 @@ Host:`/DATA/Documents/docker/files/mediawiki_1/LocalSettings.php`
 Container: `/var/www/html/LocalSettings.php`  
   
 ### 7.3.1 Step 1. First Install.  
-Launch casaos.  
+Open casaos.  
 `http://192.168.60.8`  
   
 Click on the "+" which is located in the middle right of the browser web page.  
@@ -182,7 +182,7 @@ Install.
   
 ### 7.3.2 Step 1. First access Mediawiki.  
   
-Launch Mediawiki.  
+Open Mediawiki.  
 `http://192.168.60.8:8081`.  
   
 First page :`setup the wiki first`.  
@@ -252,6 +252,7 @@ And allow uploads.
 $wgEnableUploads = true;  
 ```  
 ### 7.5 Upload LocalSettings.php.  
+Open Casaos.  
 `http://192.168.60.8`.  
   
 Click on File icon.  
@@ -274,7 +275,7 @@ You can modify  `LocalSettings.php` but not delete it.
   
 ## 7.6  Step 2. Second install mediawiki.  
   
-Launch Casaos.  
+Open Casaos.  
 `http://192.168.60.8`.  
 Click on `Settings` from  `mediawiki_1 icon`.  
 Find Volumes parameters.  
@@ -287,7 +288,7 @@ Click on `Save`.
 ## 7.7 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
@@ -320,7 +321,7 @@ Choose `vol_mki_db_1 - local`.
 Click on `Deploy the container`.  
 Click on `Replace`.  
   
-### 7.8 Launch Mediawiki.  
+### 7.8 Open Mediawiki.  
 http://192.168.60.8:8081  
   
 Log in `adminwiki`.  
