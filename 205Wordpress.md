@@ -15,12 +15,12 @@ It is possible to create, manage and easily modify a website.
 This procedure is based on this example.  
   
 Ubuntu ip :   `192.168.60.8/24`  
-Casaos version: `v0.4.14`  
+Casaos version: `v0.4.15`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
   
 ## 5.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.8:9000`  
   
 Click on Environments Local.  
@@ -107,7 +107,7 @@ services:
             - /var/lib/docker/volumes/vol_wps_wb_1/_data:/var/www/html # create volume from portainer and change  n of vol_wps_wb_n  
         devices: []  
         cap_add: []  
-        network_mode: net_wps_1 # create network  from portainer and change  n of net_wps_1  
+        network_mode: net_wps_1 # create network  from portainer and change  n of net_wps_n  
         privileged: false  
     wordpressdb:  
         cpu_shares: 90  
@@ -150,7 +150,7 @@ x-casaos:
     title:  
         custom: wordpress_1 ## change  n  of wordpress_n  
 ```  
-Launch casaos .  
+Open casaos .  
 `http://192.168.60.8`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
