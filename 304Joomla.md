@@ -169,6 +169,7 @@ post_max_size = 500M
 max_execution_time = 30  
 ```  
 ### 4.2.1 Upload php.ini.  
+Open Zimaos.  
 `http://192.168.60.9`.  
 Click on File icon.  
 Then in Documents.  
