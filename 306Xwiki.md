@@ -20,7 +20,7 @@ Zimaos version: `1.3.1-beta1`
   
   
 ## 6.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.9:9000`  
   
 Click on Environments Local.  
@@ -115,7 +115,7 @@ services:
             - /var/lib/docker/volumes/vol_xki_wb_1/_data:/usr/local/xwiki # create volume from portainer and change  n of vol_xki_wb_n  
         devices: []  
         cap_add: []  
-        network_mode: net_xki_1 # create network  from portainer and change  n of net_xki_1  
+        network_mode: net_xki_1 # create network  from portainer and change  n of net_xki_n  
         privileged: false  
     xwikidb:  
         cpu_shares: 90  
@@ -179,7 +179,7 @@ grant all privileges on *.* to xwiki@'%' identified by 'xwiki'
 ```  
   
 ### 6.2.1 Upload init.sql.  
-Launch Zimaos.  
+Open Zimaos.  
 `http://192.168.60.9`.  
   
 Click on File icon.  
@@ -198,7 +198,7 @@ you can modify  `init.sql` but not delete it.
   
 ### 6.2.2 install Xwiki.  
   
-Launch Zimaos.  
+Open Zimaos.  
 `http://192.168.60.9`  
 Click on the "+" which is located in the middle right of the browser web page.  
 install a customized app.  
@@ -215,7 +215,7 @@ Install.
 ## 6.3 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.9:9000`  
   
 Click on Environments Local.  
