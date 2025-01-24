@@ -22,7 +22,7 @@ This version is compatible with my Casaos yaml scripts.
   
 ## 2.1 Install.  
   
-Launch Zimaos.  
+Open Zimaos.  
 `http://192.168.60.9`.  
 Open App Store.  
 Search Portainer.  
@@ -35,7 +35,7 @@ Replace `https` by `http`.
 Replace `9443`  by `9000`.  
 Install.  
   
-Launch Portainer.  
+Open Portainer.  
 Click on Portainer icon.  
 `http://192.168.60.8:9000`.  
   
