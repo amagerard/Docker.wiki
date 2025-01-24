@@ -1,4 +1,4 @@
-Welcome to the Docker wiki!
+Welcome to the Docker wiki.  
 
 
 Docker is a set of platform as a service (PaaS) products that use __OS-level virtualization__  
