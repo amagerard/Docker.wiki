@@ -185,12 +185,12 @@ Right Click and choose Uploads php.ini file.
   
 you can modify  `php.ini` but not delete it.  
   
-### 4.2.2 install Joomla.  
+### 4.2.2 Install Joomla.  
   
 Open Zimaos.  
 `http://192.168.60.9`  
 Click on the "+" which is located in the middle right of the browser web page.  
-install a customized app.  
+Install a customized app.  
 Click on right top who name "import".  
 Import.  
 Click on `Drag your Docker Compose here or click to upload`.  
