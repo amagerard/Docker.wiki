@@ -39,7 +39,7 @@ wget -c https://www.apache.org/logos/res/httpd/httpd-pb.png -O  logo-httpd.png
 ```  
 ### 8.1.2 Uploads icons.  
   
-Launch Zimaos.  
+Open Zimaos.  
 `http://192.168.60.9`.  
   
 Click on File icon.  
@@ -110,7 +110,7 @@ x-casaos:
         custom: icon-httpd  
 ```  
   
-Launch Zimaos.  
+Open Zimaos.  
 `http://192.168.60.9`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
@@ -124,7 +124,7 @@ OK and  OK.
 Install.  
   
   
-Launch httpd.  
+Open httpd.  
 `http://192.168.60.9:9090`.  
   
   
