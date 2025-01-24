@@ -113,7 +113,7 @@ The 2 containers number 1 are together.
   
   
 ## 2.4 Container logs.  
-Launch Portainer.  
+Open Portainer.  
 In  my example,Docker IP server  is `192.168.60.9`.  
 `http:192.168.60.9:9000`  
   
