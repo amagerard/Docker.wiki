@@ -20,7 +20,7 @@ Zimaos version: `1.3.1-beta1`
   
   
 ## 3.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.9:9000`  
   
 Click on Environments Local.  
@@ -144,7 +144,7 @@ x-casaos:
     title:  
         custom: drupal_1 ## change  n  of drupal_n  
 ```  
-Launch Zimaos .  
+Open Zimaos .  
 `http://192.168.60.9`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
@@ -167,7 +167,7 @@ and `33771` by  `33772`.
 On portainer, by default the volumes are marked Unused.  
 This is a problem for Drupal.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.9:9000`  
   
 Click on Environments Local.  
