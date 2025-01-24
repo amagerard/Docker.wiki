@@ -72,5 +72,5 @@ You should not accept Zimaos updates without having made a complete backup of yo
 ## 1.4 root.  
 The default keyboard is qwerty.  
 Alt F2 for root access.  
-The command line to change keyboard is `loadkeys <country> ( two characters) `.  
-Change `Passwd root` first.  
+The command line to change keyboard is `loadkeys <Country> ( two characters) `.  
+Change `passwd root` first.  
