@@ -21,7 +21,7 @@ Zimaos version: `1.3.1-beta1`
   
   
 ## 5.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.9:9000`  
   
 Click on Environments Local.  
@@ -108,7 +108,7 @@ services:
             - /var/lib/docker/volumes/vol_wps_wb_1/_data:/var/www/html # create volume from portainer and change  n of vol_wps_wb_n  
         devices: []  
         cap_add: []  
-        network_mode: net_wps_1 # create network  from portainer and change  n of net_wps_1  
+        network_mode: net_wps_1 # create network  from portainer and change  n of net_wps_n  
         privileged: false  
     wordpressdb:  
         cpu_shares: 90  
@@ -151,7 +151,7 @@ x-casaos:
     title:  
         custom: wordpress_1 ## change  n  of wordpress_n  
 ```  
-Launch Zimaos.  
+Open Zimaos.  
 `http://192.168.60.9`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
@@ -174,7 +174,7 @@ and `33771` by  `33772`.
 On portainer, by default the volumes are marked Unused.  
 This is a problem for Wordpress.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.9:9000`  
   
 Click on Environments Local.  
