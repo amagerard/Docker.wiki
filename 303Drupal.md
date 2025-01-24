@@ -128,7 +128,7 @@ services:
             - /var/lib/docker/volumes/vol_dpl_db_1/_data:/var/lib/mysql   ## create volume from portainer and change  n of vol_dpl_db_n  
         devices: []  
         cap_add: []  
-        network_mode: net_dpl_1 # create network  from portainer and change  n of net_dpl_1  
+        network_mode: net_dpl_1 # create network  from portainer and change  n of net_dpl_n  
         privileged: false  
   
 x-casaos:  
