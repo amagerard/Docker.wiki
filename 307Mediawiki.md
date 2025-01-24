@@ -17,7 +17,7 @@ Zimaos version: `1.2.5`
 Zimaos version: `1.3.1-beta1`  
   
 ## 7.1 Create Network and Volumes with Portainer.  
-Launch Portainer for create network and volumes.  
+Open Portainer for create network and volumes.  
 `http://192.168.60.9:9000`  
   
 Click on Environments Local.  
@@ -132,7 +132,7 @@ services:
             - /var/lib/docker/volumes/vol_mki_db_1/_data:/var/lib/mysql  ## create volume from portainer and change  n of vol_mki_db_n  
         devices: []  
         cap_add: []  
-        network_mode: net_mki_1  # create network  from portainer and change  n of net_mki_1  
+        network_mode: net_mki_1  # create network  from portainer and change  n of net_mki_n  
         privileged: false  
   
 x-casaos:  
@@ -165,7 +165,7 @@ Host:`/DATA/Documents/docker/files/mediawiki_1/LocalSettings.php`
 Container: `/var/www/html/LocalSettings.php`  
   
 ### 7.3.1 Step 1. First Install.  
-Launch Zimaos.  
+Open Zimaos.  
 `http://192.168.60.9`  
   
 Click on the "+" which is located in the middle right of the browser web page.  
@@ -180,7 +180,7 @@ Install.
   
 ### 7.3.2 Step 1. First access Mediawiki.  
   
-Launch Mediawiki.  
+Open Mediawiki.  
 `http://192.168.60.9:8081`.  
   
 First page :`setup the wiki first`.  
@@ -272,7 +272,7 @@ You can modify  `LocalSettings.php` but not delete it.
   
 ## 7.6  Step 2. Second install mediawiki.  
   
-Launch Zimaos.  
+Open Zimaos.  
 `http://192.168.60.9`.  
 Click on `Settings` from  `mediawiki_1 icon`.  
 Find Volumes parameters.  
@@ -285,7 +285,7 @@ Click on `Save`.
 ## 7.7 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Launch Portainer.  
+Open Portainer.  
 `http://192.168.60.9:9000`  
   
 Click on Environments Local.  
@@ -318,7 +318,7 @@ Choose `vol_mki_db_1 - local`.
 Click on `Deploy the container`.  
 Click on `Replace`.  
   
-### 7.8 Launch Mediawiki.  
+### 7.8 Open Mediawiki.  
 http://192.168.60.9:8081  
   
 Log in `adminwiki`.  
