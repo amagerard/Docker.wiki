@@ -1,4 +1,4 @@
-### [Docker/Home](./home) 
+## [Docker/Home](./home) 
 ### RedHat/Docker.  
   
 |[1- Docker](./101Docker)|2- Firewall|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|[5- Joomla](./105Joomla)|  
@@ -14,8 +14,8 @@ Docker firewall rules are  before the rules of the ufw firewall.
 My solution is not to activate the rules of the Docker firewal.  
   
 Docker should not modify iptables.  
-__`touch /etc/docker/daemon.json`  
-`vi /etc/docker/daemon.json`__  
+`touch /etc/docker/daemon.json`  
+`vi /etc/docker/daemon.json`  
 ```  
 {  
 "iptables": false  
@@ -42,16 +42,16 @@ iptables -P OUTPUT ACCEPT
   
 Change ufw's default rule for the Forward.  
 Change DROP by ACCEPT.  
-__`vi /etc/default/ufw`__  
+`vi /etc/default/ufw`  
 ```  
 DEFAULT_FORWARD_POLICY="ACCEPT"  
 ```  
 Restart the docker and ufw services.  
-__`systemctl restart docker`__  
-__`ufw enable`__  
+`systemctl restart docker`  
+`ufw enable`  
   
 Check if `net.ipv4.ip_forward = 1`.  
-__`sysctl net.ipv4.ip_forward`__  
+`sysctl net.ipv4.ip_forward`  
   
 Add these rules to the firewall.  
 ```  
@@ -64,12 +64,12 @@ I need to activate a single iptable rules by network  for postrousting.
 I don't want to use ufw's before.rules.  
 I can write the rule and apply it, but this rule disappears at each reboot of the server.  
 My solution is to create a file that will start each reboot of the server.  
-__`mkdir /opt/docker`__  
-__`touch /opt/docker/postrouting_sh`__  
-__`chmod 700 /opt/docker/postrouting_sh`__  
+`mkdir /opt/docker`  
+`touch /opt/docker/postrouting_sh`  
+`chmod 700 /opt/docker/postrouting_sh`  
   
 Edit `/etc/crontab`  and add in the end.  
-__`vi /etc/crontab`__  
+`vi /etc/crontab`  
 ```  
 #  POSTROUTING  net_xx subnet MASQUERADE  
 @reboot root /opt/docker/postrouting_sh  
