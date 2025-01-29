@@ -16,7 +16,7 @@ It is possible to create, manage and easily modify a website.
 This procedure is based on this example.  
   
 Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.2.5` 
+Zimaos version: `1.2.5`  
 Zimaos version: `1.3.1-beta1` 
   
 ## 4.1 Create Network and Volumes with Portainer.  
