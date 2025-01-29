@@ -18,7 +18,7 @@ This procedure is based on this example.
   
 Zimaos ip : `192.168.60.9/24`  
 Zimaos version: `1.3.1-beta1`  
-This version is compatible with my Casaos yaml scripts.  
+
   
 ## 2.1 Install.  
   
