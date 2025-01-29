@@ -9,8 +9,8 @@
   
 # 1. Docker.  
   
-Docker is a set of platform as a service (PaaS) products that use __OS-level virtualization__  
-to deliver software in packages called containers __(Wikipedia]__.  
+Docker is a set of platform as a service (PaaS) products that use OS-level virtualization  
+to deliver software in packages called containers (Wikipedia].  
 For a Linux user, this is similar to an advanced chroot.  
   
 ## 1.1 Prerequisites.  
@@ -63,31 +63,31 @@ To read the configuration of the eth0 network.
  `more /etc/NetworkManager/system-connections/eth0.nmconnection` 
   
  Apply the new network configuration.  
-  __`ifconfig eth0 0.0.0.0`__  
- __`systemctl restart NetworkManager`__  
- __`ip a`__  or __`ifconfig`__  
+  `ifconfig eth0 0.0.0.0`  
+ `systemctl restart NetworkManager`  
+ `ip a`  or `ifconfig`  
   
  Restart the Docker server.  
-__`reboot`__  
+`reboot`  
   
 ## 1.3 Docker installation.  
 The operating system is Red Hat 9.5  Enterprise.  
-__`dnf -y install dnf-plugins-core`__   
-__`dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo`__  
+`dnf -y install dnf-plugins-core`   
+`dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo`  
   
-__`dnf update`  
+`dnf update`  
 `dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`  
 `systemctl start docker`  
-`systemctl enable  docker`__  
+`systemctl enable  docker`  
   
 See the docker version.  
-__`docker --version`__  
+`docker --version`  
 ```  
 Docker version 27.3.1, build ce12230  
 ```  
 Add your user to the docker group.  
-__`usermod -aG docker teacher`  
-`id teacher`__  
+`usermod -aG docker teacher`  
+`id teacher`  
 ```  
 uid=1000(<username>) gid=1000( teacher) groupes=1000(teacher),980(docker)  
 ```  
@@ -99,28 +99,28 @@ I need a user and group without logging for permissions on volume.
   
 Create a `www-dock`  and `mysql-dock`  user without home and nologin.  
 By default user UIDs and group GIDs are limited to 999.  
-__`vi /etc/login.defs`__  
+`vi /etc/login.defs`  
 Modify the lines.  
 ```  
 SYS_UID_MAX            2010  
 SYS_GID_MAX            2010  
 ```  
-__`useradd --shell /usr/sbin/nologin  --system --uid 2001 --user-group --no-create-home  www-dock`  
-`useradd --shell /usr/sbin/nologin  --system --uid 2002 --user-group --no-create-home  mysql-dock`__  
+`useradd --shell /usr/sbin/nologin  --system --uid 2001 --user-group --no-create-home  www-dock`  
+`useradd --shell /usr/sbin/nologin  --system --uid 2002 --user-group --no-create-home  mysql-dock`  
   
-__`id  www-dock`__  
+`id  www-dock`  
 ```  
 uid=2001(www-dock) gid=2001(www-dock) groupes=2001(www-dock)  
 ```  
-__`id mysql-dock`__  
+`id mysql-dock`  
 ```  
 uid=2002(mysql-dock) gid=2002(mysql-dock) groupes=2002(mysql-dock)  
 ```  
 ## 1.4 Expand the var partition.  
 Each Docker Instance takes 500m disc space on the `var` partition.  
 To expand  the 4G disk space to 10G.  
-__`lvdisplay /dev/vgl0/var`  
+`lvdisplay /dev/vgl0/var`  
 `lvextend -L+6G /dev/vgl0/var`  
 `resize2fs /dev/vgl0/var`  
-`lvdisplay /dev/vgl0/var`__  
+`lvdisplay /dev/vgl0/var`  
   
