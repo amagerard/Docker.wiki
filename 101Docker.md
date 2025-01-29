@@ -18,7 +18,7 @@ The VM Docker is a TemplateVM clone.
 See the installation of [TemplateVM](../../TemplateVM/wiki/01Installation).  
 Server with GUI is installed (`dnf groupinstall "Server with GUI"`).  
 The status of selinux is `permissive`.  
-__`vi /etc/crontab`__  
+`vi /etc/crontab`  
 ```  
 @reboot root setenforce 0  
 ```  
@@ -32,16 +32,16 @@ Your username: `teacher`
 Your home directory:`/home/teacher`  
 ### 1.2.1  Change the name of the VM.  
 Modify or create the following files.  
-__`vi /etc/hosts`__  
+`vi /etc/hosts`  
 ```  
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
 192.168.60.55  docker.ol26modk.com  docker  
 ```  
-__`vi /etc/hostname`__  
+`vi /etc/hostname`  
 ```  
 docker  
 ```  
-__`vi /etc/sysconfig/network`__  
+`vi /etc/sysconfig/network` 
 ```  
 # Created by anaconda  
 networking=yes  
@@ -49,18 +49,18 @@ HOSTNAME=docker.ol26modk.com
 ```  
 ### 1.2.2 Change network in static mode.  
 Example:  
-IP: __192.168.60.55/24__  
-Gateway: __192.168.60.254__  
-Name Server: __192.168.90.41__  
-Search domain: __ol26modk.com__   
+IP: 192.168.60.55/24  
+Gateway: 192.168.60.254  
+Name Server: 192.168.90.41  
+Search domain: ol26modk.com   
   
-__`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.55/24`__  
-__`nmcli con mod eth0 ipv4.gateway 192.168.60.254`__  
-__`nmcli con mod eth0 ipv4.dns 192.168.90.41`__  
-__`nmcli con mod eth0 ipv4.dns-search  ol26modk.com`__  
+`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.55/24`  
+`nmcli con mod eth0 ipv4.gateway 192.168.60.254`  
+`nmcli con mod eth0 ipv4.dns 192.168.90.41`  
+`nmcli con mod eth0 ipv4.dns-search  ol26modk.com`  
   
 To read the configuration of the eth0 network.  
- __`more /etc/NetworkManager/system-connections/eth0.nmconnection`__  
+ `more /etc/NetworkManager/system-connections/eth0.nmconnection` 
   
  Apply the new network configuration.  
   __`ifconfig eth0 0.0.0.0`__  
