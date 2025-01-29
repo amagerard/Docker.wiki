@@ -39,14 +39,14 @@ Docker server ip :`192.168.60.55/24`
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
   
-__`docker volume create portainer_data`__  
+`docker volume create portainer_data` 
   
 Search for the latest version of Portainer-ce.    
 `https://hub.docker.com/r/portainer/portainer-ce/tags`  
 At 1 December 2024 this is version 2.21.0.  
 2.21 is the first Long Term Support, or "LTS", release of Portainer.  
   
-__`docker run -d -p 8000:8000 -p 9000:9000 -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:2.21.0`__  
+`docker run -d -p 8000:8000 -p 9000:9000 -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:2.21.0`  
   
 ## 3.4 Open Portainer with your browser.  
 Add this rule to the firewall.  
@@ -88,7 +88,7 @@ The name will be of the form `cnt_ [app] _ [type] _ [number]`
 Example:  
 Drupal needs the drupal and mariadb container.  
 App gives `dpl` (3 Characters)  for Drupal.  
-Type gives `wb` for __HTML__ and `db` for __database__.  
+Type gives `wb` for HTML and `db` for database.  
 Number is instance 1 for drupal.  
 `cnt_dpl_wb_1` is container 1 for Drupal html.  
 `cnt_dpl_db_1` is container 1 for Drupal database.  
