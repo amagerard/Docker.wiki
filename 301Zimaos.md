@@ -21,7 +21,7 @@ This procedure is based on this example.
   
 Zimaos ip : `192.168.60.9/24`  
 Zimaos version `1.2.5`.  
-Zimaos version: `1.3.1-beta1`. 
+Zimaos version: `1.3.1-beta1`.  
 Zimaos version: `1.4.0` ( only update from  1.3.1-beta1).  
 
   
