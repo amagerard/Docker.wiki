@@ -134,10 +134,10 @@ services:
             - '--character-set-server=utf8mb4'  
             - '--collation-server=utf8mb4_bin'  
             - '--explicit-defaults-for-timestamp=1'  
-        deploy:  
-            resources:  
-                limits:  
-                    memory: 4096M  
+    deploy:  
+        resources:  
+            limits:  
+                memory: 4096M  
         environment:  
             - MYSQL_ROOT_PASSWORD=xwiki  
             - MYSQL_USER=xwiki  
