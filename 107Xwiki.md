@@ -70,6 +70,8 @@ The user is `0:0` (uid,gid) root.  for `/var/lib/docker/volumes/vol_xki_wb_1`.
 Logging with your username.  
 `mkdir /home/teacher/xwiki`  
 `vi /home/teacher/xwiki/instance_xwiki_1.yaml`  
+`mkdir /home/teacher/xwiki`  
+`vi /home/teacher/xwiki/instance_xwiki_1.yaml`  
 ```  
 # 2025, January  
 # replace number  by 1 or 2 or ... until 9  
@@ -101,10 +103,10 @@ services:
                 condition: service_started  
                 restart: true  
                 required: true  
-            deploy:  
-                resources:  
-                    limits:  
-                        memory: 4096M  
+        deploy:  
+            resources:  
+                limits:  
+                    memory: 4096M  
         environment:  
             - DB_USER=xwiki  
             - DB_PASSWORD=xwiki  
@@ -134,10 +136,10 @@ services:
             - '--character-set-server=utf8mb4'  
             - '--collation-server=utf8mb4_bin'  
             - '--explicit-defaults-for-timestamp=1'  
-    deploy:  
-        resources:  
-            limits:  
-                memory: 4096M  
+        deploy:  
+            resources:  
+                limits:  
+                    memory: 4096M  
         environment:  
             - MYSQL_ROOT_PASSWORD=xwiki  
             - MYSQL_USER=xwiki  
