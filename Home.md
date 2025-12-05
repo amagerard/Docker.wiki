@@ -6,7 +6,7 @@ to deliver software in packages called containers __(Wikipedia]__.
 For a Linux user, this is similar to an advanced chroot.  
 
 ### [HOME](../../TemplateVM/wiki/home)  
-### Docker/RedHat.  
+### Docker/RedHat10.  
   
 |[1- Docker](./101Docker)|[2- Firewall](./102Firewall)|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|[5- Joomla](./105Joomla)|  
 |:---|:---|:---|:---|:---|  
