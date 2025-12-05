@@ -1,9 +1,9 @@
-### [Docker/Home](./home) 
-### RedHat/Docker.  
+### [Docker/Home](./home)  
+### RedHat10/Docker.  
   
 |[1- Docker](./101Docker)|[2- Firewall](./102Firewall)|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|5- Joomla|  
 |:---|:---|:---|:---|:---|  
-|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)||  
+|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)|[9- Environment](./109Environment)|  
 |[Casaos](./201Casaos)|[Zimaos](./301Zimaos)|  
   
   
@@ -19,9 +19,9 @@ Your username: `teacher`
 Your home directory:`/home/teacher`  
   
 ## 5.1 Create Network and Volumes with Portainer.  
-
+  
 Open Portainer for create network and volumes.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -63,7 +63,7 @@ Command lines to create the netwok and volumes without portainer.
 `docker volume create vol_jla_db_1`  
   
 ## 5.2 Give permissions to www-dock and mysql-dock for volumes.  
-`chown -R www-dock:www-dock /var/lib/docker/volumes/vol_jla_wb_1`   
+`chown -R www-dock:www-dock /var/lib/docker/volumes/vol_jla_wb_1`  
 `chown -R mysql-dock:mysql-dock /var/lib/docker/volumes/vol_jla_db_1`  
   
   
@@ -112,7 +112,7 @@ services:
                     memory: 2048M  
         environment:  
            - JOOMLA_DB_HOST=cnt_jla_db_1  ## change n to cnt_jla_db_n  
-           - JOOMLA_DB_PASSWORD=password # change password as you want  
+           - JOOMLA_DB_PASSWORD=641fqAB4d # change password as you want  
         hostname: cnt_jla_wb_1  ## change n to cnt_jla_wb_n  
         image: joomla:latest  
         links:  
@@ -139,7 +139,7 @@ services:
                 limits:  
                     memory: 2048M  
         environment:  
-            - MYSQL_ROOT_PASSWORD=password  # it is the same  password JOOMLA_DB_PASSWORD  
+            - MYSQL_ROOT_PASSWORD=641fqAB4d  # it is the same  password JOOMLA_DB_PASSWORD  
         hostname: cnt_jla_db_1 ## change  n of cnt_jla_db_n  
         image: mariadb:latest  
         ports:  
@@ -164,6 +164,7 @@ memory_limit = 500M
 upload_max_filesize = 500M  
 post_max_size = 500M  
 max_execution_time = 30  
+upload_tmp_dir = /tmp  
 ```  
 you can modify  `/home/teacher/docker/files/php.ini` but not delete it.  
   
@@ -181,7 +182,7 @@ and `33771` by  `33772`.
 On portainer, by default the volumes are marked Unused.  
   
 Open Portainer.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -236,13 +237,12 @@ net_jla_1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 Add rules on firewall.  
 `iptables -t nat -A POSTROUTING ! -o net_jla_1  -s 172.18.0.0/16 -j MASQUERADE`  
 `ufw route allow in on net_jla_1 out on eth0  to any  from any`  
-`ufw allow in from any to any port 8081`  
   
 The  postrouting iptable rule disappears after restarting the server.  
 The solution is to add the rule in crontab.  
 Add  postrouting iptable   in `/opt/docker/postrouting_sh`.  
   
-`vi /opt/docker/postrouting_sh`.  
+`vi /opt/docker/postrouting_sh`  
 ```  
 iptables -t nat -A POSTROUTING ! -o net_jla_1  -s 172.18.0.0/16 -j MASQUERADE  
 ```  
@@ -261,7 +261,7 @@ Remove rule  ( 1 is the line number).
 `http://192.168.60.55:8081`  
   
 Select language : `English`  
-Setup Site Name : `mybeautifulweb`  
+Setup Site Name : `Mybeautifulweb`  
 Setup Login Data.  
 Enter the real name of your Super User: `super master`  
 set the username for your Super User account : `supermaster`  
@@ -271,7 +271,7 @@ Setup data Base Connection.
 Select the data base type: `MySQLi`  
 Enter the hostname, usually "localhost" or a name provided by your host: `cnt_jla_db_1`  
 Enter the database username you created or a username provided by your host : `root`  
-Enter the database password you created or a password provided by your host : `password`  
+Enter the database password you created or a password provided by your host : `641fqAB4d`  
 Enter the database name: `cnt_jla_db_1`  
 Install Joomla.  
 Open administrator.  
