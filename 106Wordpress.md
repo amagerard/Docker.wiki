@@ -1,9 +1,9 @@
 ### [Docker/Home](./home)  
-### RedHat/Docker.  
+### RedHat10/Docker.  
   
 |[1- Docker](./101Docker)|[2- Firewall](./102Firewall)|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|[5- Joomla](./105Joomla)|  
 |:---|:---|:---|:---|:---|  
-|6-Wordpress|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)||  
+|6-Wordpress|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)|[9- Environment](./109Environment)|  
 |[Casaos](./201Casaos)|[Zimaos](./301Zimaos)|  
   
   
@@ -21,7 +21,7 @@ Your home directory:`/home/teacher`
 ## 6.1 Create Network and Volumes with Portainer.  
   
 Open Portainer for create network and volumes.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -106,7 +106,7 @@ services:
             - WORDPRESS_DB_HOST=172.18.0.1:33771  ##<ip gateway network net_wps_1>:port published mariadb  
             - WORDPRESS_DB_NAME=wordpress  
             - WORDPRESS_DB_USER=wordpress  
-            - WORDPRESS_DB_PASSWORD=password  ## as you want  
+            - WORDPRESS_DB_PASSWORD=641fqAB4d ## as you want  
         hostname: cnt_wps_wb_1  ## change n to cnt_wps_wb_n  
         image: wordpress:latest  
         links:  
@@ -132,10 +132,10 @@ services:
                 limits:  
                     memory: 2048M  
         environment:  
-            - MYSQL_ROOT_PASSWORD=password ## it is the same MYSQL_PASSWORD  and WORDPRESS_DB_PASSWORD  
+            - MYSQL_ROOT_PASSWORD=641fqAB4d ## it is the same MYSQL_PASSWORD  and WORDPRESS_DB_PASSWORD  
             - MYSQL_DATABASE=wordpress  
             - MYSQL_USER=wordpress  
-            - MYSQL_PASSWORD=password  ## it is the same MYSQL_PASSWORD  and WORDPRESS_DB_PASSWORD  
+            - MYSQL_PASSWORD=641fqAB4d  ## it is the same MYSQL_PASSWORD  and WORDPRESS_DB_PASSWORD  
   
         hostname: cnt_wps_db_1 ## change  n of cnt_wps_db_n  
         image: mariadb:latest  
@@ -162,12 +162,13 @@ If you want to change your Wordpress instance in `2`,
 edit this file and replace `_1` by `_2`.  
 Then replace the port `8081` by  `8082`  
 and `33771` by  `33772`.  
+You must replace  `WORDPRESS_DB_HOST=172.18.0.1` by the `net_wps_2` gateway.  
   
 ## 6.4 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
 Open Portainer.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -221,7 +222,6 @@ net_wps_1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 Add rules on firewall.  
 `iptables -t nat -A POSTROUTING ! -o net_wps_1  -s 172.18.0.0/16 -j MASQUERADE`  
 `ufw route allow in on net_wps_1 out on eth0  to any  from any`  
-`ufw allow in from any to any port 8081`  
   
 The  postrouting iptable rule disappears after restarting the server.  
 The solution is to add the rule in crontab.  
@@ -245,7 +245,7 @@ Remove rule  ( 1 is the line number).
   
 Select language : `English`.  
 Continue.  
-Site Title : `mybeautifulweb`.  
+Site Title : `Mybeautifulweb`.  
 Username: `as you want`.  
 Password: `as you want`.  
 Confirm use a weak password : `as you want`.  
