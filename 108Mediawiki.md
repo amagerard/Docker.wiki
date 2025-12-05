@@ -1,9 +1,9 @@
-### [Docker/Home](./home) 
-### RedHat/Docker.  
+### [Docker/Home](./home)  
+### RedHat10/Docker.  
   
 |[1- Docker](./101Docker)|[2- Firewall](./102Firewall)|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|[5- Joomla](./105Joomla)|  
-|:---|:---|:---|:---|:---|   
-|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|8- Mediawiki||  
+|:---|:---|:---|:---|:---|  
+|[6- Wordpress](./106Wordpress)|[7- Xwiki](./107Xwiki)|8- Mediawiki|[9- Environment](./109Environment)|  
 |[Casaos](./201Casaos)|[Zimaos](./301Zimaos)|  
   
   
@@ -20,7 +20,7 @@ Your home directory:`/home/teacher`
 ## 8.1 Create Network and Volumes with Portainer.  
   
 Open Portainer for create network and volumes.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -143,7 +143,7 @@ services:
         environment:  
             - MYSQL_DATABASE=my_wiki  
             - MYSQL_USER=wikiuser  
-            - MYSQL_PASSWORD=password  # as you want  
+            - MYSQL_PASSWORD=641fqAB4d  # as you want  
             - MYSQL_RANDOM_ROOT_PASSWORD=yes  
         hostname: cnt_mki_db_1 ## change  n of cnt_mki_db_n  
         image: mariadb:latest  
@@ -208,7 +208,6 @@ net_mki_1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 Add rules on firewall.  
 `iptables -t nat -A POSTROUTING ! -o net_mki_1  -s 172.18.0.0/16 -j MASQUERADE`  
 `ufw route allow in on net_mki_1 out on eth0  to any  from any`  
-`ufw allow in from any to any port 8081`  
   
 The  postrouting iptable rule disappears after restarting the server.  
 The solution is to add the rule in crontab.  
@@ -243,13 +242,13 @@ Identify this wiki:
 Database name:`my_wiki`.  
 User account for installation:  
 Database username:`wikiuser`.  
-Database password:`password`.  
+Database password:`641fqAB4d`.  
 Continue.  
 Database settings:  
 Use the same account as for installation.  
 Continue.  
 Name:  
-Name of wiki:`mybeautifulweb`.  
+Name of wiki:`Mybeautifulweb`.  
 Administrator account:  
 Your username: `adminwiki`.  
 Password (10 characters) :`as you want`.  
@@ -267,8 +266,12 @@ Your `LocalSettings.php`  file is located in your browser's downloads folder.
 Log in with your username.  
   
 Create mediawiki_1 folder.  
-`mkdir -p /home/teacher/docker/files/mediawiki_1`.  
+`mkdir -p /home/teacher/docker/files/mediawiki_1`  
 Copy LocalSettings.php to `/home/teacher/docker/files/mediawiki_1`.  
+  
+From another computer.  
+`scp LocalSettings.php teacher@192.168.60.55:/home/teacher/docker/files/mediawiki_1/`  
+  
 Add at the end of LocalSettings.php file.  
 `vi /home/teacher/docker/files/mediawiki_1/LocalSettings.php`  
 ```  
@@ -331,7 +334,7 @@ Stop Mediawiki containers.
 On portainer, by default the volumes are marked Unused.  
   
 Open Portainer.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
