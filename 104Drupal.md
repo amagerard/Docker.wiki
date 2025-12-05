@@ -1,9 +1,9 @@
-### [Docker/Home](./home) 
-### RedHat/Docker.  
+### [Docker/Home](./home)  
+### RedHat10/Docker.  
   
 |[1- Docker](./101Docker)|[2- Firewall](./102Firewall)|[3- Portainer](./103Portainer)|4- Drupal|[5- Joomla](./105Joomla)|  
-|:---|:---|:---|:---|:---|   
-|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)||  
+|:---|:---|:---|:---|:---|  
+|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)|[9- Environment](./109Environment)|  
 |[Casaos](./201Casaos)|[Zimaos](./301Zimaos)|  
   
   
@@ -19,7 +19,7 @@ Your home directory:`/home/teacher`
   
 ## 4.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -101,7 +101,7 @@ services:
                     memory: 2048M  
         environment:  
             - DRUPAL_DB_HOST=cnt_dpl_db_1  ## change  n of cnt_dpl_db_n  
-            - DRUPAL_DB_PASSWORD=password  ## Change password if you want  
+            - DRUPAL_DB_PASSWORD=641fqAB4d  ## Change password if you want  
         hostname: cnt_dpl_wb_1  ## change  n of cnt_dpl_wb_n  
         image: drupal:latest  
         links:  
@@ -113,7 +113,7 @@ services:
         restart: always  
         volumes:  
             - /var/lib/docker/volumes/vol_dpl_wb_1/_data:/var/www/html #  create volume from portainer and change  n of vol_dpl_wb_n  
-        user: 2001:2001  ## www-dock (uid:gid) 
+        user: 2001:2001  ## www-dock (uid:gid)  
         devices: []  
         cap_add: []  
         network_mode: net_dpl_1  # create with portainer, change n of net_dpl_n  
@@ -127,7 +127,7 @@ services:
                 limits:  
                     memory: 2048M  
         environment:  
-            - MYSQL_ROOT_PASSWORD=password  # it is the same password DRUPAL_DB_PASSWORD  
+            - MYSQL_ROOT_PASSWORD=641fqAB4d # it is the same password DRUPAL_DB_PASSWORD  
         hostname: cnt_dpl_db_1 ## change  n of cnt_dpl_db_n  
         image: mariadb:latest  
         ports:  
@@ -137,7 +137,7 @@ services:
         restart: always  
         volumes:  
             - /var/lib/docker/volumes/vol_dpl_db_1/_data:/var/lib/mysql   ## create volume from portainer and change  n of vol_dpl_db_n  
-        user: 2002:2002  ## mysql-dock (uid:gid)
+        user: 2002:2002  ## mysql-dock (uid:gid)  
         devices: []  
         cap_add: []  
         network_mode: net_dpl_1 # create network  from portainer and change  n of net_dpl_1  
@@ -160,7 +160,7 @@ On portainer, by default the volumes are marked Unused.
 This is a problem for drupal.  
   
 Launch Portainer.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -221,7 +221,7 @@ net_dpl_1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 Add rules on firewall.  
 `iptables -t nat -A POSTROUTING ! -o net_dpl_1  -s 172.18.0.0/16 -j MASQUERADE`  
 `ufw route allow in on net_dpl_1 out on eth0  to any  from any`  
-`ufw allow in from any to any port 8081`  
+  
   
 The  postrouting iptable rule disappears after restarting the server.  
 The solution is to add the rule in crontab.  
@@ -250,14 +250,15 @@ Save and continue.
 Database type : `MySQL,MariadB`  
 Database name : `cnt_dpl_db_1`  
 Database username : `root`  
-Database password: `password`  
+Database password: `641fqAB4d`  
+Advanced options.  
 Host: `172.18.0.1`  
 The ip host is the network net_dpl_1 gateway.  
 The gateway is displayed in Portainer Networks.  
 Port number: `33771`  
 Save and continue.  
   
-Site name: `mybeautifulweb`  
+Site name: `Mybeautifulweb`  
 Site email addres: `as you want`  
 Username: `as you want`  
 Password: `as you want`  
