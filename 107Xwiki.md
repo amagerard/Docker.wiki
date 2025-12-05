@@ -62,7 +62,7 @@ Command lines to create the netwok and volumes without portainer.
 `docker volume create vol_xki_db_1`  
   
 ## 7.2 Give permissions to www-dock and mysql-dock for volumes.  
-Sorry, `Deploying XWiki in the 'ROOT' context`.  
+Deploying XWiki in the `ROOT` context.  
 The user is `0:0` (uid,gid) root.  for `/var/lib/docker/volumes/vol_xki_wb_1`.  
 `chown -R mysql-dock:mysql-dock /var/lib/docker/volumes/vol_xki_db_1`  
   
