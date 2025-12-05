@@ -1,14 +1,13 @@
-### [Docker/Home](./home) 
-### RedHat/Docker.  
+### [Docker/Home](./home)  
+### RedHat10/Docker.  
   
 |[1- Docker](./101Docker)|[2- Firewall](./102Firewall)|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|[5- Joomla](./105Joomla)|  
 |:---|:---|:---|:---|:---|  
-|[6-Wordpress](./106Wordpress)|7-Xwiki|[8- Mediawiki](./108Mediawiki)||  
+|[6-Wordpress](./106Wordpress)|7-Xwiki|[8- Mediawiki](./108Mediawiki)|[9- Environment](./109Environment)|  
 |[Casaos](./201Casaos)|[Zimaos](./301Zimaos)|  
   
-  
 # 7. Xwiki.  
-Xwiki is a collaborative platform and written in Java.    
+Xwiki is a collaborative platform and written in Java.  
   
 This procedure is based on this example.  
   
@@ -20,7 +19,7 @@ Your home directory:`/home/teacher`
 ## 7.1 Create Network and Volumes with Portainer.  
   
 Open Portainer for create network and volumes.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -68,8 +67,6 @@ The user is `0:0` (uid,gid) root.  for `/var/lib/docker/volumes/vol_xki_wb_1`.
   
 ## 7.3 Install Xwiki with a yaml script.  
 Logging with your username.  
-`mkdir /home/teacher/xwiki`  
-`vi /home/teacher/xwiki/instance_xwiki_1.yaml`  
 `mkdir /home/teacher/xwiki`  
 `vi /home/teacher/xwiki/instance_xwiki_1.yaml`  
 ```  
@@ -181,10 +178,7 @@ Installation.
 `docker compose -f /home/teacher/xwiki/instance_xwiki_1.yaml  up `  
   
   
-As soon as the line appears `Office process died with exit code 81`  
-you stop the containers with `Ctrl + C`.  
-  
-Otherwise, after waiting 3 minutes ,you stop the containers with `Ctrl + C`.  
+After waiting 3 minutes,you stop the containers with `Ctrl + C`.  
   
   
   
@@ -192,7 +186,7 @@ Otherwise, after waiting 3 minutes ,you stop the containers with `Ctrl + C`.
 On portainer, by default the volumes are marked Unused.  
   
 Open Portainer.  
-`http://192.168.60.55:9000`  
+`https://192.168.60.55:9443`  
   
 Click on Environments Local.  
   
@@ -247,7 +241,6 @@ net_xki_1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 Add rules on firewall.  
 `iptables -t nat -A POSTROUTING ! -o net_xki_1  -s 172.18.0.0/16 -j MASQUERADE`  
 `ufw route allow in on net_xki_1 out on eth0  to any  from any`  
-`ufw allow in from any to any port 8081`  
   
 The  postrouting iptable rule disappears after restarting the server.  
 The solution is to add the rule in crontab.  
@@ -303,4 +296,5 @@ Change `DEFAULT LANGUAGE ` and `TIMEZONE`.
 Save.  
   
 The xwiki is ready.  
+  
   
