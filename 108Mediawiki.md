@@ -149,8 +149,8 @@ services:
         image: mariadb:latest  
         ports:  
             - target: 3306  
-        published: '33771'  ## change  n to  3377n  
-        protocol: tcp  
+              published: '33771'  ## change  n to  3377n  
+              protocol: tcp  
         restart: always  
         volumes:  
             - /var/lib/docker/volumes/vol_mki_db_1/_data:/var/lib/mysql  ## create volume from portainer and change  n of vol_mki_db_n  
