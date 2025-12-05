@@ -1,9 +1,9 @@
-### [Docker/Home](./home) 
-### RedHat/Docker.  
+### [Docker/Home](./home)  
+### RedHat10/Docker.  
   
 |1- Docker|[2- Firewall](./102Firewall)|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|[5- Joomla](./105Joomla)|  
 |:---|:---|:---|:---|:---|  
-|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)||  
+|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)|[9- Environment](./109Environment)|  
 |[Casaos](./201Casaos)|[Zimaos](./301Zimaos)|  
   
   
@@ -12,10 +12,11 @@
 Docker is a set of platform as a service (PaaS) products that use OS-level virtualization  
 to deliver software in packages called containers (Wikipedia].  
 For a Linux user, this is similar to an advanced chroot.  
+Updated on December 5, 2025.  
   
 ## 1.1 Prerequisites.  
 The VM Docker is a TemplateVM clone.  
-See the installation of [TemplateVM](../../TemplateVM/wiki/01Installation).  
+See the installation of [TemplateVM](../../TemplateVM/wiki/101Installation).  
 Server with GUI is installed (`dnf groupinstall "Server with GUI"`).  
 The status of selinux is `permissive`.  
 `vi /etc/crontab`  
@@ -23,7 +24,7 @@ The status of selinux is `permissive`.
 @reboot root setenforce 0  
 ```  
 Reboot  the server to apply.  
-
+  
 ## 1.2 Network configuration.  
 This procedure is based on this example.  
   
@@ -41,7 +42,7 @@ Modify or create the following files.
 ```  
 docker  
 ```  
-`vi /etc/sysconfig/network` 
+`vi /etc/sysconfig/network`  
 ```  
 # Created by anaconda  
 networking=yes  
@@ -52,7 +53,7 @@ Example:
 IP: 192.168.60.55/24  
 Gateway: 192.168.60.254  
 Name Server: 192.168.90.41  
-Search domain: ol26modk.com   
+Search domain: `ol26modk.com`  
   
 `nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.55/24`  
 `nmcli con mod eth0 ipv4.gateway 192.168.60.254`  
@@ -60,7 +61,7 @@ Search domain: ol26modk.com
 `nmcli con mod eth0 ipv4.dns-search  ol26modk.com`  
   
 To read the configuration of the eth0 network.  
- `more /etc/NetworkManager/system-connections/eth0.nmconnection` 
+ `more /etc/NetworkManager/system-connections/eth0.nmconnection`  
   
  Apply the new network configuration.  
   `ifconfig eth0 0.0.0.0`  
@@ -71,8 +72,16 @@ To read the configuration of the eth0 network.
 `reboot`  
   
 ## 1.3 Docker installation.  
-The operating system is Red Hat 9.5  Enterprise.  
-`dnf -y install dnf-plugins-core`   
+The operating system is Red Hat 10.1  Enterprise.  
+  
+This system is registered with a rights server, but does not receive updates.  
+You can use subscription-manager to assign subscription.  
+  
+RedHat may ask you to make a new subscription.  
+`subscription-manager register --username <username> --password <password>   --force`  
+  
+  
+`dnf -y install dnf-plugins-core`  
 `dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo`  
   
 `dnf update`  
@@ -83,13 +92,13 @@ The operating system is Red Hat 9.5  Enterprise.
 See the docker version.  
 `docker --version`  
 ```  
-Docker version 27.3.1, build ce12230  
+Docker version 29.1.1, build 0aedba5  
 ```  
 Add your user to the docker group.  
 `usermod -aG docker teacher`  
 `id teacher`  
 ```  
-uid=1000(<username>) gid=1000( teacher) groupes=1000(teacher),980(docker)  
+uid=1000(teacher) gid=1000(teacher) groupes=1000(teacher),978(docker)  
 ```  
 Docker gives  default permissions on volumes gid 33 for html and gid 999 for mysql.  
 They are not the same gid  for Red Hat.  
@@ -123,4 +132,8 @@ To expand  the 4G disk space to 10G.
 `lvextend -L+6G /dev/vgl0/var`  
 `resize2fs /dev/vgl0/var`  
 `lvdisplay /dev/vgl0/var`  
+  
+Restart the server.  
+`reboot`  
+  
   
