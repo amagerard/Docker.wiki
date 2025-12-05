@@ -1,9 +1,9 @@
-## [Docker/Home](./home) 
-### RedHat/Docker.  
+## [Docker/Home](./home)  
+### RedHat10/Docker.  
   
 |[1- Docker](./101Docker)|2- Firewall|[3- Portainer](./103Portainer)|[4- Drupal](./104Drupal)|[5- Joomla](./105Joomla)|  
 |:---|:---|:---|:---|:---|  
-|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)||  
+|[6-Wordpress](./106Wordpress)|[7-Xwiki](./107Xwiki)|[8- Mediawiki](./108Mediawiki)|[9- Environment](./109Environment)|  
 |[Casaos](./201Casaos)|[Zimaos](./301Zimaos)|  
   
   
@@ -53,11 +53,21 @@ Restart the docker and ufw services.
 Check if `net.ipv4.ip_forward = 1`.  
 `sysctl net.ipv4.ip_forward`  
   
+Add docker rules.  
+`vi /etc/ufw/applications.d/ufw-custom`  
+```  
+[DOCKER]  
+title=Docker  
+description=Ports used for docker  
+ports=9000,9443,8081:8090/tcp  
+```  
+  
 Add these rules to the firewall.  
 ```  
+ufw allow in from any to any app docker  
 ufw allow in from 172.16.0.0/12 to 172.16.0.12/12  
 ufw allow out from 172.16.0.0/12 to 172.16.0.12/12  
-``` 
+```  
 ## 2.4 Nat rules.  
   
 I need to activate a single iptable rules by network  for postrousting.  
