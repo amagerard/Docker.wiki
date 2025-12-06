@@ -26,7 +26,7 @@ Your home directory:`/home/teacher`
 ## 1.1 Casaos installation.  
 Open a terminal console.  
 `sudo apt install curl net-tools vim wget`  
-`curl-fsSL https://get.casaos.io| sudo bash`  
+`curl -fsSL https://get.casaos.io| sudo bash`  
   
 `http://192.168.60.8 (ens33)`.  
   
