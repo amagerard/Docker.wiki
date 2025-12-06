@@ -9,12 +9,11 @@
   
 #  1. Casaos.  
   
-Casaos installs on Debian 12 or ubuntu 22.04.5.  
+Casaos installs on Debian 12 or ubuntu 24.04.3.  
   
-Ubuntu-22.04.5-desktop-amd64.iso .  
+Ubuntu-24.04.3-desktop-amd64.iso .  
 8 gigabytes of memory.  
 40 gigabytes of disk space.  
-  
   
 This procedure is based on this example.  
   
@@ -24,11 +23,47 @@ Your username: `teacher`
 Your home directory:`/home/teacher`  
   
 ## 1.1 Casaos installation.  
-Open a terminal console.  
-`sudo apt install curl net-tools vim wget`  
-`curl -fsSL https://get.casaos.io| sudo bash`  
+December 6, 2025, Casaos does not support Docker version 5.29.  
   
-`http://192.168.60.8 (ens33)`.  
+Open a terminal console.  
+  
+`sudo apt install curl net-tools vim wget`  
+  
+Add Docker's official GPG key:  
+```  
+sudo install -m 0755 -d /etc/apt/keyrings  
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc  
+sudo chmod a+r /etc/apt/keyrings/docker.asc  
+```  
+Add the repository to Apt sources:  
+`touch /etc/apt/sources.list.d/docker.list`  
+`echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list `  
+  
+`apt-get update`  
+  
+ Find last docker version 5.28.  
+`apt list --all-versions docker-ce`  
+  
+Example:  
+5:28.5.2-1  
+`VERSION_STRING=5:28.5.2-1~ubuntu.24.04~noble`  
+  
+`sudo apt install docker-ce=$VERSION_STRING docker-ce-cli=$VERSION_STRING containerd.io docker-buildx-plugin docker-compose-plugin`  
+  
+Freeze these packages so you're no longer up to date.  
+```  
+sudo echo containerd.io  hold | dpkg --set-selections  
+sudo echo docker-buildx-plugin   hold | dpkg --set-selections  
+sudo echo docker-compose-plugin hold | dpkg --set-selections  
+sudo echo docker-ce  hold | dpkg --set-selections  
+sudo echo docker-ce-cli   hold | dpkg --set-selections  
+```  
+  
+`sudo systemctl enable --now docker`  
+  
+`sudo curl -fsSL https://get.casaos.io| sudo bash`  
+  
+`http://192.168.60.8 (ens18)`.  
   
 First access.  
 `http://192.168.60.8`  
