@@ -29,13 +29,13 @@ Open a terminal console.
   
 `sudo apt install curl net-tools vim wget`  
   
-Add Docker's official GPG key:  
+Add Docker's official GPG key.  
 ```  
 sudo install -m 0755 -d /etc/apt/keyrings  
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc  
 sudo chmod a+r /etc/apt/keyrings/docker.asc  
 ```  
-Add the repository to Apt sources:  
+Add the repository to Apt sources.  
 `touch /etc/apt/sources.list.d/docker.list`  
 `echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list `  
   
