@@ -9,7 +9,7 @@
   
 #  1. Casaos.  
   
-Casaos installs on Debian 12 and ubuntu 22.04.5.  
+Casaos installs on Debian 12 or ubuntu 22.04.5.  
   
 Ubuntu-22.04.5-desktop-amd64.iso .  
 8 gigabytes of memory.  
