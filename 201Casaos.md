@@ -9,9 +9,9 @@
   
 #  1. Casaos.  
   
-Casaos installs on Debian stable and ubuntu.  
+Casaos installs on Debian 12 and ubuntu 22.04.5.  
   
-Ubuntu-24.04.1-desktop-amd64.iso .  
+Ubuntu-22.04.5-desktop-amd64.iso .  
 8 gigabytes of memory.  
 40 gigabytes of disk space.  
   
