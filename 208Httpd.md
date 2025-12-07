@@ -6,8 +6,7 @@
 |[6-Xwiki](./206Xwiki)|[7- Mediawiki](./207Mediawiki)|8- Httpd||  
 |[Docker](./101Docker)|[Zimaos](./301Zimaos)|  
   
-  
-# 8. httpd.  
+  # 8. httpd.  
 Casaos GUI displays applications with icons.  
 Each icon is linked to a URL from internet.  
 But what happens if there is no internet ?  
@@ -29,35 +28,48 @@ Your home directory:`/home/teacher`
 ### 8.1 Upload icons.  
   
 ### 8.1.1 Download icons on your home.  
+  
+From another computer running Ubuntu or another Linux OS.  
+Your username: `teacher`  
+Your home directory:`/home/teacher`  
+  
+  
+Open a terminal console.  
+  
 Download the icons from drupal, joomla, wordpress, xwiki, mediawiki,  
 nginx and rename them to `logo-<app>.png`.  
+  
+`mkdir -p /home/teacher/docker/icons`  
+  
 ```  
-wget -c https://www.drupal.org/files/EL_blue_RGB%281%29.png  -O logo-drupal.png  
-wget -c docs.joomla.org/images/0/02/Joomla-flat-logo-en.png -O logo-joomla.png  
-wget -c https://s.w.org/style/images/about/WordPress-logotype-wmark-white.png -O logo-wordpress.png  
-wget -c https://www.xwiki.org/xwiki/bin/download/Main/Logo/XWiki-logo-color.png -O logo-xwiki.png  
-wget -c https://upload.wikimedia.org/wikipedia/commons/3/3d/Mediawiki-logo.png  -O logo-mediawiki.png  
-wget -c https://www.apache.org/logos/res/httpd/httpd-pb.png -O  logo-httpd.png  
+wget -c https://www.drupal.org/files/EL_blue_RGB%281%29.png  -O /home/teacher/docker/icons/logo-drupal.png  
+wget -c docs.joomla.org/images/0/02/Joomla-flat-logo-en.png -O /home/teacher/docker/icons/logo-joomla.png  
+wget -c https://s.w.org/style/images/about/WordPress-logotype-wmark-white.png -O /home/teacher/docker/icons/logo-wordpress.png  
+wget -c https://www.xwiki.org/xwiki/bin/download/Main/Logo/XWiki-logo-color.png -O /home/teacher/docker/icons/logo-xwiki.png  
+wget -c https://upload.wikimedia.org/wikipedia/commons/3/3d/Mediawiki-logo.png  -O /home/teacher/docker/icons/logo-mediawiki.png  
+wget -c https://www.apache.org/logos/res/httpd/httpd-pb.png -O  /home/teacher/docker/icons/logo-httpd.png  
 ```  
 ### 8.1.2 Uploads icons.  
   
 Open Casaos.  
-`http://192.168.60.8`.  
+`http://192.168.60.8`  
   
-Click on File icon.  
+Click on Files icon.  
 Then in Documents.  
-Right Click and choose  New folder.  
+Click and choose  New folder.  
 Name:  `docker`  
 Not shared - Submit.  
 Then in `docker` folder.  
-Right Click and choose New folder.  
+Click and choose New folder.  
 Name: `files`.  
 Not shared - Submit.  
 Then in `files` folder.  
-Right Click and choose New folder.  
+Click and choose New folder.  
 Name: `icons`.  
 Not shared - Submit.  
-Right Click and choose Uploads `logo-<app>.png`  files.  
+Click and choose Uploads `logo-<app>.png`  files.  
+  
+To return to the casaos homepage, click on the cross in the top right corner.  
   
   
 ## 8.2 Install httpd with  a  yaml script.  
@@ -126,9 +138,11 @@ Submit.
 OK and  OK.  
 Install.  
   
+Refresh the homepage with F5.  
+  
 Open httpd.  
 `http://192.168.60.8:9090`.  
-  
+
   
 ## 8.3 Change the icon in the application settings.  
   
@@ -141,3 +155,4 @@ The URL of the icon will be http://`<ip Casaos>`:9090/`logo-<app>.png`
 Important.  
 __If you change the icon in the application settings from the Casaos graphical interface,  
 you will have to redo the attachment of the container and its volume in portainer__.  
+
