@@ -49,6 +49,9 @@ wget -c https://www.xwiki.org/xwiki/bin/download/Main/Logo/XWiki-logo-color.png 
 wget -c https://upload.wikimedia.org/wikipedia/commons/3/3d/Mediawiki-logo.png  -O /home/teacher/docker/icons/logo-mediawiki.png  
 wget -c https://www.apache.org/logos/res/httpd/httpd-pb.png -O  /home/teacher/docker/icons/logo-httpd.png  
 ```  
+It's possible the Joomla logo cannot be downloaded using "wget".   
+You will need to do it manually. 
+
 ### 8.1.2 Uploads icons.  
   
 Open Casaos.  
