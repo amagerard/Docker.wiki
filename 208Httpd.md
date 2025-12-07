@@ -73,6 +73,8 @@ To return to the casaos homepage, click on the cross in the top right corner.
   
   
 ## 8.2 Install httpd with  a  yaml script.  
+Not from the computer where casaos is located.  
+
 Copy this  script  in notepad, kate, gedit or another text editor  
 and save with a name that has a yaml extension.  
   
