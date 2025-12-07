@@ -21,6 +21,12 @@ Ubuntu ip :   `192.168.60.8/24`
 Casaos version: `v0.4.15`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
+
+Firewall: 
+```  
+80,443,8081:8090,9000,9090,9443/tcp (DOCKER) ALLOW IN    Anywhere
+```  
+  
   
 ## 1.1 Casaos installation.  
 December 6, 2025, Casaos does not support Docker version 5.29.  
