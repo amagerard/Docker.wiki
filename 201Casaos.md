@@ -39,7 +39,7 @@ Add the repository to Apt sources.
 `sudo touch /etc/apt/sources.list.d/docker.list`  
 `sudo echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list `  
   
-`sudo apt-get update`  
+`sudo apt update`  
   
  Find last docker version 5.28.  
 `sudo apt list --all-versions docker-ce`  
