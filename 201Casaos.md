@@ -36,13 +36,13 @@ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyring
 sudo chmod a+r /etc/apt/keyrings/docker.asc  
 ```  
 Add the repository to Apt sources.  
-`touch /etc/apt/sources.list.d/docker.list`  
-`echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list `  
+`sudo touch /etc/apt/sources.list.d/docker.list`  
+`sudo echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list `  
   
-`apt-get update`  
+`sudo apt-get update`  
   
  Find last docker version 5.28.  
-`apt list --all-versions docker-ce`  
+`sudo apt list --all-versions docker-ce`  
   
 Example:  
 5:28.5.2-1  
