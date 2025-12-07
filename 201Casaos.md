@@ -22,11 +22,25 @@ Casaos version: `v0.4.15`
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
 
-Firewall: 
+UFW firewall.See [Chapter docker firewall](./102Firewall).  
 ```  
 80,443,8081:8090,9000,9090,9443/tcp (DOCKER) ALLOW IN    Anywhere
+172.16.0.0/12              ALLOW IN    172.16.0.0/12  
+172.16.0.0/12              ALLOW OUT   172.16.0.0/12  
+anywhere on eth0           ALLOW FWD   Anywhere on net_dpl_1
+anywhere on eth0           ALLOW FWD   Anywhere on net_jla_2
+anywhere on eth0           ALLOW FWD   Anywhere on net_wps_3
+anywhere on eth0           ALLOW FWD   Anywhere on net_xki_4
+anywhere on eth0           ALLOW FWD   Anywhere on net_wki_5
+
+Postrouting rules 
+MASQUERADE  all  --  any    !net_dpl_1  172.18.0.0/16        anywhere
+MASQUERADE  all  --  any    !net_jla_1  172.19.0.0/16        anywhere
+MASQUERADE  all  --  any    !net_wps_1  172.20.0.0/16        anywhere
+MASQUERADE  all  --  any    !net_xki_1  172.21.0.0/16        anywhere
+MASQUERADE  all  --  any    !net_wki_1  172.22.0.0/16        anywhere
 ```  
-  
+Or you can leave the default Ubuntu firewall.    
   
 ## 1.1 Casaos installation.  
 December 6, 2025, Casaos does not support Docker version 5.29.  
