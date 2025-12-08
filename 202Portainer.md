@@ -6,8 +6,7 @@
 |[6-Xwiki](./206Xwiki)|[7- Mediawiki](./207Mediawiki)|[8- Httpd](./208Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/casaos.png)|  
 |[Docker](./101Docker)|[Zimaos](./301Zimaos)|  
   
-  
-## 2. Portainer.  
+  # 2. Portainer.  
 As it is written on the official website `https://www.portainer.io/` Portainer is effortless container management for Docker.  
 But it's not free.  
 Home & Student license cost $149/year.  
@@ -37,13 +36,12 @@ Portainer is installed.
 Goto portainer icon.  
 Choose Settings.  
 Web ui.  
-Replace `https` by `http`.  
-Replace `9443`  by `9000`.  
+Replace `http` by `https`.  
 Save.  
   
 Open Portainer.  
 Click on Portainer icon.  
-`http://192.168.60.8:9000`.  
+`https://192.168.60.8:9443`.  
   
 Default username is: `admin`.  
 Password (12 characteres) : `as you want`.  
@@ -111,7 +109,7 @@ The name will be of the form `vol_ [app] _ [type] _ [number]`
 Example:  
 Drupal needs the drupal and mariadb volume.  
 App gives `dpl` (3 characters) for Drupal.  
-Type gives wb for html and db for database.  
+Type gives `wb` for html and db for database.  
 Number is instance 1 for drupal.  
 `vol_dpl_wb_1` is container 1 for Drupal html.  
 `vol_dpl_db_1` is container 1 for Drupal database.  
@@ -121,7 +119,7 @@ The 2 containers number 1 are together.
 ## 2.4 Container logs.  
 Launch Portainer.  
 In  my example,Docker IP server  is `192.168.60.8`.  
-`http:192.168.60.8:9000`  
+`https:192.168.60.8:9443`  
   
 Click on local Environments.  
   
@@ -133,7 +131,7 @@ At the left, you have :
   
 Select Container.  
 Choose your container.  
-Example : cnt_wps_wb_1  
+Example : big-bear-portainer  
 You have "Quick Actions"  with 5 items.  
 - logs  
 It's for me.  
@@ -157,7 +155,4 @@ Command line: 'apache2 -D FOREGROUND'
 ```  
 socket: '/run/mysqld/mysqld.sock'  port: 3306  mariadb.org binary distribution  
 ```  
-  
-  
-  
-  
+
