@@ -23,7 +23,7 @@ Your home directory:`/home/teacher`
 ## 2.1 Install.  
   
 ### 2.1.1 Open Casaos.  
-`http://192.168.60.8`.  
+`http://192.168.60.8`  
 Open App Store.  
 Search Portainer.  
 Choose Portainer (Portainer) .  
