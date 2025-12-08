@@ -19,11 +19,6 @@ Casaos version: `v0.4.15`
 From another computer running Ubuntu or another Linux OS.  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
-Firewall:  
-```  
-192.168.60.0/24 80,443,8081:8090,9000,9090,9443/tcp (DOCKER) ALLOW OUT   Anywhere  
-```  
-  
   
 ## 3.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
