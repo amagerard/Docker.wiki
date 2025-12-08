@@ -7,7 +7,6 @@
 |[Docker](./101Docker)|[Zimaos](./301Zimaos)|  
   
   
-  
 # 6. Xwiki.  
 Xwiki is a collaborative platform and written in Java.  
   
@@ -20,7 +19,7 @@ Your home directory:`/home/teacher`
   
 ## 6.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.8:9000`  
+`https://192.168.60.8:9443`  
   
 Click on Environments Local.  
   
@@ -177,26 +176,44 @@ The contents of the init.sql file are:
 ```  
 grant all privileges on *.* to xwiki@'%' identified by 'xwiki'  
 ```  
+From another computer running Ubuntu or another Linux OS.  
+Your username: `teacher`  
+Your home directory:`/home/teacher`  
+  
+  
+Open a terminal console.  
+  
+`mkdir -p /home/teacher/docker/files`  
+`vi /home/teacher/docker/files/init.sql`  
+```  
+grant all privileges on *.* to xwiki@'%' identified by 'xwiki'  
+```  
+  
   
 ### 6.2.1 Upload init.sql.  
+From another computer running Ubuntu or another Linux OS.  
+  
 Open Casaos.  
 `http://192.168.60.8`.  
   
 Click on File icon.  
 Then in Documents.  
-Right Click and choose  New folder.  
+Click and choose  New folder.  
 Name:  `docker`  
 Not shared - Submit.  
 Then in `docker` folder.  
-Right Click and choose New folder.  
+Click and choose New folder.  
 Name: `files`.  
 Not shared - Submit.  
 Then in `files` folder.  
-Right Click and choose Uploads init.sql file.  
+Click and choose Uploads init.sql file.  
   
-you can modify  `init.sql` but not delete it.  
+You can modify  `init.sql` but not delete it.  
+  
+To return to the casaos homepage, click on the cross in the top right corner.  
   
 ### 6.2.2 install Xwiki.  
+ From another computer running Ubuntu or another Linux OS.  
   
 Open casaos.  
 `http://192.168.60.8`  
@@ -214,8 +231,10 @@ Install.
 ## 6.3 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
-Open Portainer.  
-`http://192.168.60.8:9000`  
+From another computer running Ubuntu or another Linux OS.  
+  
+ Open Portainer.  
+`https://192.168.60.8:9443`  
   
 Click on Environments Local.  
   
@@ -248,6 +267,8 @@ Click on `Deploy the container`.
 Click on `Replace`.  
   
 ## 6.4  First access Xwiki.  
+From another computer running Ubuntu or another Linux OS.  
+  
 `http://192.168.60.8:8081`  
   
 Loading Xwiki 11% up to 50%.  
