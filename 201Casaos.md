@@ -6,14 +6,15 @@
 |[6-Xwiki](./206Xwiki)|[7- Mediawiki](./207Mediawiki)|[8- Httpd](./208Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/casaos.png)|  
 |[Docker](./101Docker)|[Zimaos](./301Zimaos)|  
   
+  #  1. Casaos.  
   
-#  1. Casaos.  
-  
-Casaos installs on Debian 12 or ubuntu 24.04.3.  
+Casaos installs on Debian stable and ubuntu.  
   
 Ubuntu-24.04.3-desktop-amd64.iso .  
 8 gigabytes of memory.  
 40 gigabytes of disk space.  
+Updated on December 6, 2025.  
+  
   
 This procedure is based on this example.  
   
@@ -21,26 +22,26 @@ Ubuntu ip :   `192.168.60.8/24`
 Casaos version: `v0.4.15`  
 Your username: `teacher`  
 Your home directory:`/home/teacher`  
-
-UFW firewall.See [Chapter docker firewall](./102Firewall).  
+  
+UFW firewall.See [chapter docker firewall](./102Firewall).  
 ```  
-80,443,8081:8090,9000,9090,9443/tcp (DOCKER) ALLOW IN    Anywhere
+80,443,8081:8090,9000,9090,9443/tcp (DOCKER) ALLOW IN    Anywhere  
 172.16.0.0/12              ALLOW IN    172.16.0.0/12  
 172.16.0.0/12              ALLOW OUT   172.16.0.0/12  
-anywhere on eth0           ALLOW FWD   Anywhere on net_dpl_1
-anywhere on eth0           ALLOW FWD   Anywhere on net_jla_2
-anywhere on eth0           ALLOW FWD   Anywhere on net_wps_3
-anywhere on eth0           ALLOW FWD   Anywhere on net_xki_4
-anywhere on eth0           ALLOW FWD   Anywhere on net_wki_5
-
-Postrouting rules 
-MASQUERADE  all  --  any    !net_dpl_1  172.18.0.0/16        anywhere
-MASQUERADE  all  --  any    !net_jla_1  172.19.0.0/16        anywhere
-MASQUERADE  all  --  any    !net_wps_1  172.20.0.0/16        anywhere
-MASQUERADE  all  --  any    !net_xki_1  172.21.0.0/16        anywhere
-MASQUERADE  all  --  any    !net_wki_1  172.22.0.0/16        anywhere
+anywhere on eth0           ALLOW FWD   Anywhere on net_dpl_1  
+anywhere on eth0           ALLOW FWD   Anywhere on net_jla_2  
+anywhere on eth0           ALLOW FWD   Anywhere on net_wps_3  
+anywhere on eth0           ALLOW FWD   Anywhere on net_xki_4  
+anywhere on eth0           ALLOW FWD   Anywhere on net_wki_5  
+  
+Postrouting rules  
+MASQUERADE  all  --  any    !net_dpl_1  172.18.0.0/16        anywhere  
+MASQUERADE  all  --  any    !net_jla_2  172.19.0.0/16        anywhere  
+MASQUERADE  all  --  any    !net_wps_3  172.20.0.0/16        anywhere  
+MASQUERADE  all  --  any    !net_xki_4  172.21.0.0/16        anywhere  
+MASQUERADE  all  --  any    !net_wki_5  172.22.0.0/16        anywhere  
 ```  
-Or you can leave the default Ubuntu firewall.    
+Or you can leave the default Ubuntu firewall.  
   
 ## 1.1 Casaos installation.  
 December 6, 2025, Casaos does not support Docker version 5.29.  
@@ -59,7 +60,7 @@ Add the repository to Apt sources.
 `sudo touch /etc/apt/sources.list.d/docker.list`  
 `sudo echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list `  
   
-`sudo apt update`  
+`apt update`  
   
  Find last docker version 5.28.  
 `sudo apt list --all-versions docker-ce`  
@@ -106,3 +107,4 @@ Because.. if you restart the installation from the graphical interface, this fil
 ## 1.3 Casaos update.  
 You should not accept Casaos updates without having made a backup.  
 These folders are `/var/lib/casaos`  and  `/var/lib/docker` .  
+
