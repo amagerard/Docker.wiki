@@ -6,8 +6,7 @@
 |[6-Xwiki](./206Xwiki)|7- Mediawiki|[8- Httpd](./208Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/casaos.png)|  
 |[Docker](./101Docker)|[Zimaos](./301Zimaos)|  
   
-  
-  
+   
 # 7. Mediawiki.  
 MediaWiki is a wiki engine for the web.  
   
@@ -20,7 +19,7 @@ Your home directory:`/home/teacher`
   
 ## 7.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.8:9000`  
+`https://192.168.60.8:9443`  
   
 Click on Environments Local.  
   
@@ -121,7 +120,7 @@ services:
         environment:  
             - MYSQL_DATABASE=my_wiki  
             - MYSQL_USER=wikiuser  
-            - MYSQL_PASSWORD=password  # as you want  
+            - MYSQL_PASSWORD=641fqAB4d  # as you want  
             - MYSQL_RANDOM_ROOT_PASSWORD=yes  
         hostname: cnt_mki_db_1 ## change  n of cnt_mki_db_n  
         image: mariadb:latest  
@@ -167,6 +166,8 @@ Host:`/DATA/Documents/docker/files/mediawiki_1/LocalSettings.php`
 Container: `/var/www/html/LocalSettings.php`  
   
 ### 7.3.1 Step 1. First Install.  
+From another computer running Ubuntu or another Linux OS.  
+  
 Open casaos.  
 `http://192.168.60.8`  
   
@@ -181,6 +182,8 @@ OK and OK.
 Install.  
   
 ### 7.3.2 Step 1. First access Mediawiki.  
+  
+From another computer running Ubuntu or another Linux OS.  
   
 Open Mediawiki.  
 `http://192.168.60.8:8081`.  
@@ -198,13 +201,13 @@ Identify this wiki:
 Database name:`my_wiki`.  
 User account for installation:  
 Database username:`wikiuser`.  
-Database password:`password`.  
+Database password:`641fqAB4d`.  
 Continue.  
 Database settings:  
 Use the same account as for installation.  
 Continue.  
 Name:  
-Name of wiki:`mybeautifulweb`.  
+Name of wiki:`Mybeautifulweb`.  
 Administrator account:  
 Your username: `adminwiki`.  
 Password (10 characters) :`as you want`.  
@@ -252,28 +255,33 @@ And allow uploads.
 $wgEnableUploads = true;  
 ```  
 ### 7.5 Upload LocalSettings.php.  
+  
+From another computer running Ubuntu or another Linux OS.  
+  
 Open Casaos.  
 `http://192.168.60.8`.  
   
 Click on File icon.  
 Then in Documents.  
-Right Click and choose  New folder.  
+Click and choose  New folder.  
 Name:  `docker`  
 Not shared - Submit.  
 Then in `docker` folder.  
-Right Click and choose New folder.  
+Click and choose New folder.  
 Name: `files`.  
 Not shared - Submit.  
 Then in `files` folder.  
-Right Click and choose New folder.  
+Click and choose New folder.  
 Name: `mediawiki_1`.  
 Not shared - Submit.  
-Right Click and choose Uploads `LocalSettings.php` file.  
+Click and choose Uploads `LocalSettings.php` file.  
   
 You can modify  `LocalSettings.php` but not delete it.  
   
+To return to the casaos homepage, click on the cross in the top right corner.  
   
 ## 7.6  Step 2. Second install mediawiki.  
+From another computer running Ubuntu or another Linux OS.  
   
 Open Casaos.  
 `http://192.168.60.8`.  
@@ -288,8 +296,10 @@ Click on `Save`.
 ## 7.7 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
   
+From another computer running Ubuntu or another Linux OS.  
+  
 Open Portainer.  
-`http://192.168.60.8:9000`  
+`https://192.168.60.8:9443`  
   
 Click on Environments Local.  
   
@@ -322,6 +332,8 @@ Click on `Deploy the container`.
 Click on `Replace`.  
   
 ### 7.8 Open Mediawiki.  
+From another computer running Ubuntu or another Linux OS.  
+  
 `http://192.168.60.8:8081`  
   
 Log in `adminwiki`.  
