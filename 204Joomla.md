@@ -19,7 +19,7 @@ Your home directory:`/home/teacher`
   
 ## 4.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.8:9000`  
+`https://192.168.60.8:9443`  
   
 Click on Environments Local.  
   
@@ -99,7 +99,7 @@ services:
                     memory: 2048M  
         environment:  
             - JOOMLA_DB_HOST=cnt_jla_db_1  ## change n to cnt_jla_db_n  
-            - JOOMLA_DB_PASSWORD=password # change password as you want  
+            - JOOMLA_DB_PASSWORD=641fqAB4d # change password as you want  
         hostname: cnt_jla_wb_1  ## change n to cnt_jla_wb_n  
         image: joomla:latest  
         links:  
@@ -125,7 +125,7 @@ services:
                 limits:  
                    memory: 2048M  
         environment:  
-            - MYSQL_ROOT_PASSWORD=password  # it is the same  password JOOMLA_DB_PASSWORD  
+            - MYSQL_ROOT_PASSWORD=641fqAB4d  # it is the same  password JOOMLA_DB_PASSWORD  
         hostname: cnt_jla_db_1 ## change  n of cnt_jla_db_n  
         image: mariadb:latest  
         ports:  
@@ -160,27 +160,42 @@ You can go through the Casaos web GUI.
   
 With a text editor as  notepad, gedit or kate , create a file and save with a name `php.ini`.  
 Php.ini's content will be.  
+  
+From another computer running Ubuntu or another Linux OS.  
+Your username: `teacher`  
+Your home directory:`/home/teacher`  
+  
+  
+Open a terminal console.  
+  
+`mkdir -p /home/teacher/docker/files`  
+`vi /home/teacher/docker/files/php.ini`  
+  
 ```  
 memory_limit = 500M  
 upload_max_filesize = 500M  
 post_max_size = 500M  
 max_execution_time = 30  
+upload_tmp_dir = /tmp  
 ```  
 ### 4.2.1 Upload php.ini.  
+  
 `http://192.168.60.8`.  
 Click on File icon.  
 Then in Documents.  
-Right Click and choose  New folder.  
+Click and choose  New folder.  
 Name:  `docker`  
 Not shared - Submit.  
 Then in `docker` folder.  
-Right Click and choose New folder.  
+Click and choose New folder.  
 Name: `files`.  
 Not shared - Submit.  
 Then in `files` folder.  
-Right Click and choose Uploads php.ini file.  
+Click and choose Uploads php.ini file.  
   
 you can modify  `php.ini` but not delete it.  
+  
+To return to the casaos homepage, click on the cross in the top right corner.  
   
 ### 4.2.2 install Joomla.  
   
@@ -206,7 +221,7 @@ and `33771` by  `33772`.
 On portainer, by default the volumes are marked Unused.  
   
 Open Portainer.  
-`http://192.168.60.8:9000`  
+`https://192.168.60.8:9443`  
   
 Click on Environments Local.  
   
@@ -242,7 +257,7 @@ Click on `Replace`.
 `http://192.168.60.8:8081`  
   
 Select language : `English`  
-Setup Site Name : `mybeautifulweb`  
+Setup Site Name : `Mybeautifulweb`  
 Setup Login Data.  
 Enter the real name of your Super User: `super master`  
 set the username for your Super User account : `supermaster`  
@@ -252,9 +267,12 @@ Setup data Base Connection.
 Select the data base type: `MySQLi`  
 Enter the hostname, usually "localhost" or a name provided by your host: `cnt_jla_db_1`  
 Enter the database username you created or a username provided by your host : `root`  
-Enter the database password you created or a password provided by your host : `password`  
+Enter the database password you created or a password provided by your host : `614fqAB4d`  
 Enter the database name: `cnt_jla_db_1`  
 Install Joomla.  
+  
+Don't forget to add languages if necessary.  
+  
 Open administrator.  
 Login : `supermaster`  
 Password: `your password`  
