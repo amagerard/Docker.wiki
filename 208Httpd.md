@@ -6,7 +6,7 @@
 |[6-Xwiki](./206Xwiki)|[7- Mediawiki](./207Mediawiki)|8- Httpd|[Homepage](https://github.com/amagerard/Docker/blob/main/casaos.png)|  
 |[Docker](./101Docker)|[Zimaos](./301Zimaos)|  
   
-  # 8. httpd.  
+# 8. httpd.  
 Casaos GUI displays applications with icons.  
 Each icon is linked to a URL from internet.  
 But what happens if there is no internet ?  
@@ -49,9 +49,9 @@ wget -c https://www.xwiki.org/xwiki/bin/download/Main/Logo/XWiki-logo-color.png 
 wget -c https://upload.wikimedia.org/wikipedia/commons/3/3d/Mediawiki-logo.png  -O /home/teacher/docker/icons/logo-mediawiki.png  
 wget -c https://www.apache.org/logos/res/httpd/httpd-pb.png -O  /home/teacher/docker/icons/logo-httpd.png  
 ```  
-It's possible the Joomla logo cannot be downloaded using "wget".   
-You will need to do it manually. 
-
+It's possible the Joomla logo cannot be downloaded using "wget".  
+You will need to do it manually.  
+  
 ### 8.1.2 Uploads icons.  
   
 Open Casaos.  
@@ -76,8 +76,6 @@ To return to the casaos homepage, click on the cross in the top right corner.
   
   
 ## 8.2 Install httpd with  a  yaml script.  
-Not from the computer where casaos is located.  
-
 Copy this  script  in notepad, kate, gedit or another text editor  
 and save with a name that has a yaml extension.  
   
@@ -147,7 +145,8 @@ Refresh the homepage with F5.
   
 Open httpd.  
 `http://192.168.60.8:9090`.  
-
+  
+  
   
 ## 8.3 Change the icon in the application settings.  
   
@@ -160,4 +159,4 @@ The URL of the icon will be http://`<ip Casaos>`:9090/`logo-<app>.png`
 Important.  
 __If you change the icon in the application settings from the Casaos graphical interface,  
 you will have to redo the attachment of the container and its volume in portainer__.  
-
+ 
