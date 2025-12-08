@@ -7,9 +7,8 @@
 |[Docker](./101Docker)|[Zimaos](./301Zimaos)|  
   
   
-  
 # 5. Wordpress.  
-Wordpress is a Content Management System.   
+Wordpress is a Content Management System.  
 It is possible to create, manage and easily modify a website.  
   
 This procedure is based on this example.  
@@ -21,7 +20,7 @@ Your home directory:`/home/teacher`
   
 ## 5.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.8:9000`  
+`https://192.168.60.8:9443`  
   
 Click on Environments Local.  
   
@@ -168,13 +167,14 @@ If you want to change your wordpress instance in `2`,
 edit this file and replace `_1` by `_2`.  
 Then replace the port `8081` by  `8082`  
 and `33771` by  `33772`.  
+You must replace  `WORDPRESS_DB_HOST=172.18.0.1` by the `net_wps_2` gateway.  
   
 ## 5.3 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
 This is a problem for Wordpress.  
   
 Launch Portainer.  
-`http://192.168.60.8:9000`  
+`https://192.168.60.8:9443`  
   
 Click on Environments Local.  
   
@@ -213,7 +213,7 @@ Click on `Replace`.
   
 Select language : `English`.  
 Continue.  
-Site Title : `mybeautifulweb`.  
+Site Title : `Mybeautifulweb`.  
 Username: `as you want`.  
 Password: `as you want`.  
 Confirm use a weak password : `as you want`.  
