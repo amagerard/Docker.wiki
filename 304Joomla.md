@@ -3,7 +3,7 @@
   
 |[1-Zimaos ](./301Zimaos)|[2- Portainer](./302Portainer)|[3- Drupal](./303Drupal)|4- Joomla|[5-Wordpress](./305Wordpress)|  
 |:---|:---|:---|:---|:---|  
-|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)||  
+|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/zimaos.png)|  
 |[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
   
@@ -15,13 +15,12 @@ It is possible to create, manage and easily modify a website.
   
 This procedure is based on this example.  
   
-Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.2.5`  
-Zimaos version: `1.3.1-beta1` 
+Zimaos ip : `192.168.60.9/24`.  
+Zimaos version: `1.5.3`.  
   
 ## 4.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
@@ -101,7 +100,7 @@ services:
                     memory: 2048M  
         environment:  
             - JOOMLA_DB_HOST=cnt_jla_db_1  ## change n to cnt_jla_db_n  
-            - JOOMLA_DB_PASSWORD=password # change password as you want  
+            - JOOMLA_DB_PASSWORD=641fqAB4d # change password as you want  
         hostname: cnt_jla_wb_1  ## change n to cnt_jla_wb_n  
         image: joomla:latest  
         links:  
@@ -127,7 +126,7 @@ services:
                 limits:  
                    memory: 2048M  
         environment:  
-            - MYSQL_ROOT_PASSWORD=password  # it is the same  password JOOMLA_DB_PASSWORD  
+            - MYSQL_ROOT_PASSWORD=641fqAB4d # it is the same  password JOOMLA_DB_PASSWORD  
         hostname: cnt_jla_db_1 ## change  n of cnt_jla_db_n  
         image: mariadb:latest  
         ports:  
@@ -167,28 +166,34 @@ memory_limit = 500M
 upload_max_filesize = 500M  
 post_max_size = 500M  
 max_execution_time = 30  
+upload_tmp_dir = /tmp  
 ```  
 ### 4.2.1 Upload php.ini.  
+  
+The interface changes frequently between versions, making it difficult to follow a procedure.  
+However, it's easy to find out how to create a folder and perform a upload.  
+  
 Open Zimaos.  
-`http://192.168.60.9`.  
+`https://192.168.60.9`.  
+  
 Click on File icon.  
 Then in Documents.  
-Right Click and choose  `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name:  `docker`  
-Not shared - Submit.  
 Then in `docker` folder.  
-Right Click and choose `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name: `files`.  
-Not shared - Submit.  
 Then in `files` folder.  
-Right Click and choose Uploads php.ini file.  
+Click `[î]` and  `Upload`, choose `Upload files` php.ini file.  
   
-you can modify  `php.ini` but not delete it.  
+You can modify  `php.ini` but not delete it.  
+  
+Return to the homepage, click to the left top `Back to Zima Dashboard`.  
   
 ### 4.2.2 Install Joomla.  
   
 Open Zimaos.  
-`http://192.168.60.9`  
+`https://192.168.60.9`  
 Click on the "+" which is located in the middle right of the browser web page.  
 Install a customized app.  
 Click on right top who name "import".  
@@ -209,7 +214,7 @@ and `33771` by  `33772`.
 On portainer, by default the volumes are marked Unused.  
   
 Open Portainer.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
@@ -245,7 +250,7 @@ Click on `Replace`.
 `http://192.168.60.9:8081`  
   
 Select language : `English`  
-Setup Site Name : `mybeautifulweb`  
+Setup Site Name : `Mybeautifulweb`  
 Setup Login Data.  
 Enter the real name of your Super User: `super master`  
 set the username for your Super User account : `supermaster`  
@@ -255,7 +260,7 @@ Setup data Base Connection.
 Select the data base type: `MySQLi`  
 Enter the hostname, usually "localhost" or a name provided by your host: `cnt_jla_db_1`  
 Enter the database username you created or a username provided by your host : `root`  
-Enter the database password you created or a password provided by your host : `password`  
+Enter the database password you created or a password provided by your host : `641fqAB4d`  
 Enter the database name: `cnt_jla_db_1`  
 Install Joomla.  
 Open administrator.  
