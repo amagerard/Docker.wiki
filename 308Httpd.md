@@ -3,7 +3,7 @@
   
 |[1-Zimaos ](./301Zimaos)|[2- Portainer](./302Portainer)|[3- Drupal](./303Drupal)|[4- Joomla](./304Joomla)|[5-Wordpress](./305Wordpress)|  
 |:---|:---|:---|:---|:---|  
-|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|8- Httpd||  
+|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|8- Httpd|[Homepage](https://github.com/amagerard/Docker/blob/main/zimaos.png)|  
 |[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
   
@@ -20,15 +20,16 @@ Zimaos only accepts icons with png extension.
   
 This procedure is based on this example.  
   
-Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.2.5`  
-Zimaos version: `1.3.1-beta1`  
+Zimaos ip : `192.168.60.9/24`.  
+Zimaos version: `1.5.3`.  
   
 ## 8.1 Upload icons.  
   
 ### 8.1.1 Download icons on your home.  
 Download the icons from drupal, joomla, wordpress, xwiki, mediawiki,  
 nginx and rename them to `logo-<app>.png`.  
+  
+From your computer running Ubuntu or another Linux OS.  
 ```  
 wget -c https://www.drupal.org/files/EL_blue_RGB%281%29.png  -O logo-drupal.png  
 wget -c docs.joomla.org/images/0/02/Joomla-flat-logo-en.png -O logo-joomla.png  
@@ -37,25 +38,35 @@ wget -c https://www.xwiki.org/xwiki/bin/download/Main/Logo/XWiki-logo-color.png 
 wget -c https://upload.wikimedia.org/wikipedia/commons/3/3d/Mediawiki-logo.png  -O logo-mediawiki.png  
 wget -c https://www.apache.org/logos/res/httpd/httpd-pb.png -O  logo-httpd.png  
 ```  
+  
+It's possible the Joomla logo cannot be downloaded using "wget".   
+You will need to do it manually from the browser.   
+  
 ### 8.1.2 Uploads icons.  
   
+The interface changes frequently between versions, making it difficult to follow a procedure.   
+However, it's easy to find out how to create a folder and perform a upload.  
+  
+  
 Open Zimaos.  
-`http://192.168.60.9`.  
+`https://192.168.60.9`.  
   
 Click on File icon.  
 Then in Documents.  
-Right Click and choose  `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name:  `docker`  
-Not shared - Submit.  
 Then in `docker` folder.  
-Right Click and choose `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name: `files`.  
-Not shared - Submit.  
 Then in `files` folder.  
-Right Click and choose `Create New folder`.  
-Name: `icons`.  
-Not shared - Submit.  
-Right Click and choose Uploads `logo-<app>.png`  files.  
+Click `[+]` and choose  `New folder`.  
+Name : `icons`.  
+Then in `icons` folder.  
+Click `[î]` and  `Upload`, choose `Upload files` `logo-<app>.png` files.  
+  
+  
+Return to the homepage, click to the left top `Back to Zima Dashboard`.  
+  
   
 ## 8.2 Install httpd with  a  yaml script.  
 Copy this  script  in notepad, kate, gedit or another text editor  
@@ -111,7 +122,7 @@ x-casaos:
 ```  
   
 Open Zimaos.  
-`http://192.168.60.9`.  
+`https://192.168.60.9`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
 Install a customized app.  
@@ -135,6 +146,11 @@ Open httpd.
 - modify the icon url in the application settings from the Zimaos graphic interface.  
   
 The URL of the icon will be http://`<ip Zimaos>`:9090/`logo-<app>.png`  
+  
+Example :  
+Zimaos ip : `192.168.60.9`  
+Icons : `logo-mediawiki.png`  
+Icon URL : `http://192.168.60.9:9090/logo-mediawiki.png`  
   
 Important.  
 __If you change the icon in the application settings from the Zimaos graphical interface,  
