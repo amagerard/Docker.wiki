@@ -3,7 +3,7 @@
   
 |[1-Zimaos ](./301Zimaos)|[2- Portainer](./302Portainer)|[3- Drupal](./303Drupal)|[4- Joomla](./304Joomla)|5-Wordpress|  
 |:---|:---|:---|:---|:---|  
-|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)||  
+|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/zimaos.png)|  
 |[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
   
@@ -15,14 +15,13 @@ It is possible to create, manage and easily modify a website.
   
 This procedure is based on this example.  
   
-Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.2.5`  
-Zimaos version: `1.3.1-beta1`  
+Zimaos ip : `192.168.60.9/24`.  
+Zimaos version: `1.5.3`.  
   
   
 ## 5.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
@@ -94,7 +93,7 @@ services:
             - WORDPRESS_DB_HOST=172.18.0.1:33771  ##<ip gateway network net_wps_1>:port published mariadb  
             - WORDPRESS_DB_NAME=wordpress  
             - WORDPRESS_DB_USER=wordpress  
-            - WORDPRESS_DB_PASSWORD=password  ## as you want  
+            - WORDPRESS_DB_PASSWORD=641fqAB4d  ## as you want  
         hostname: cnt_wps_wb_1  ## change n to cnt_wps_wb_n  
         image: wordpress:latest  
         links:  
@@ -119,10 +118,10 @@ services:
                 limits:  
                     memory: 2048M  
         environment:  
-            - MYSQL_ROOT_PASSWORD=password ## it is the same MYSQL_PASSWORD  and WORDPRESS_DB_PASSWORD  
+            - MYSQL_ROOT_PASSWORD=641fqAB4d ## it is the same MYSQL_PASSWORD  and WORDPRESS_DB_PASSWORD  
             - MYSQL_DATABASE=wordpress  
             - MYSQL_USER=wordpress  
-            - MYSQL_PASSWORD=password  ## it is the same MYSQL_PASSWORD  and WORDPRESS_DB_PASSWORD  
+            - MYSQL_PASSWORD=641fqAB4d  ## it is the same MYSQL_PASSWORD  and WORDPRESS_DB_PASSWORD  
   
         hostname: cnt_wps_db_1 ## change  n of cnt_wps_db_n  
         image: mariadb:latest  
@@ -152,7 +151,7 @@ x-casaos:
         custom: wordpress_1 ## change  n  of wordpress_n  
 ```  
 Open Zimaos.  
-`http://192.168.60.9`.  
+`https://192.168.60.9`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
 Install a customized app.  
@@ -169,13 +168,14 @@ If you want to change your wordpress instance in `2`,
 edit this file and replace `_1` by `_2`.  
 Then replace the port `8081` by  `8082`  
 and `33771` by  `33772`.  
+You must replace  `WORDPRESS_DB_HOST=172.18.0.1` by the `net_wps_2` gateway.  
   
 ## 5.3 Attach volumes with containers.  
 On portainer, by default the volumes are marked Unused.  
 This is a problem for Wordpress.  
   
 Open Portainer.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
@@ -214,7 +214,7 @@ Click on `Replace`.
   
 Select language : `English`.  
 Continue.  
-Site Title : `mybeautifulweb`.  
+Site Title : `Mybeautifulweb`.  
 Username: `as you want`.  
 Password: `as you want`.  
 Confirm use a weak password : `as you want`.  
