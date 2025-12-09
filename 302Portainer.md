@@ -1,9 +1,9 @@
-### [Docker/Home](./home) 
+### [Docker/Home](./home)  
 ### Zimaos.  
   
 |[1-Zimaos ](./301Zimaos)|2- Portainer|[3- Drupal](./303Drupal)|[4- Joomla](./304Joomla)|[5-Wordpress](./305Wordpress)|  
 |:---|:---|:---|:---|:---|  
-|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)||  
+|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/zimaos.png)|  
 |[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
   
@@ -16,28 +16,27 @@ Fortunately there is a free community version  Portainer CE.
   
 This procedure is based on this example.  
   
-Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.3.1-beta1`  
-
+Zimaos ip : `192.168.60.9/24`.  
+Zimaos version: `1.5.3`.  
+  
   
 ## 2.1 Install.  
   
 Open Zimaos.  
-`http://192.168.60.9`.  
+`https://192.168.60.9`.  
 Open App Store.  
 Search Portainer.  
 Choose Portainer (Portainer) .  
 Click on.  
-Cust50 / 5 000  
+Install.  
 You have arrived in the installation settings.  
 Web ui.  
-Replace `https` by `http`.  
-Replace `9443`  by `9000`.  
-Install.  
+Replace `http` by `https`.  
+Save.  
   
 Open Portainer.  
 Click on Portainer icon.  
-`http://192.168.60.8:9000`.  
+`https://192.168.60.8:9443`.  
   
 Default username is: `admin`.  
 Password (12 characteres) : `as you want`.  
@@ -115,7 +114,7 @@ The 2 containers number 1 are together.
 ## 2.4 Container logs.  
 Open Portainer.  
 In  my example,Docker IP server  is `192.168.60.9`.  
-`http:192.168.60.9:9000`  
+`https:192.168.60.9:9443`  
   
 Click on local Environments.  
   
@@ -127,7 +126,7 @@ At the left, you have :
   
 Select Container.  
 Choose your container.  
-Example : cnt_wps_wb_1  
+Example : big-bear-portainer  
 You have "Quick Actions"  with 5 items.  
 - logs  
 It's for me.  
