@@ -1,9 +1,10 @@
+  
 ### [Docker/Home](./home)  
 ### Zimaos.  
   
 |[1-Zimaos ](./301Zimaos)|[2- Portainer](./302Portainer)|[3- Drupal](./303Drupal)|[4- Joomla](./304Joomla)|[5-Wordpress](./305Wordpress)|  
 |:---|:---|:---|:---|:---|  
-|[6-Xwiki](./306Xwiki)|7- Mediawiki|[8- Httpd](./308Httpd)||  
+|[6-Xwiki](./306Xwiki)|7- Mediawiki|[8- Httpd](./308Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/zimaos.png)|  
 |[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
   
@@ -12,13 +13,12 @@ MediaWiki is a wiki engine for the web.
   
 This procedure is based on this example.  
   
-Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.2.5`  
-Zimaos version: `1.3.1-beta1`  
+Zimaos ip : `192.168.60.9/24`.  
+Zimaos version: `1.3.5`.  
   
 ## 7.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
@@ -119,7 +119,7 @@ services:
         environment:  
             - MYSQL_DATABASE=my_wiki  
             - MYSQL_USER=wikiuser  
-            - MYSQL_PASSWORD=password  # as you want  
+            - MYSQL_PASSWORD=641fqAB4d  # as you want  
             - MYSQL_RANDOM_ROOT_PASSWORD=yes  
         hostname: cnt_mki_db_1 ## change  n of cnt_mki_db_n  
         image: mariadb:latest  
@@ -166,7 +166,7 @@ Container: `/var/www/html/LocalSettings.php`
   
 ### 7.3.1 Step 1. First Install.  
 Open Zimaos.  
-`http://192.168.60.9`  
+`https://192.168.60.9`  
   
 Click on the "+" which is located in the middle right of the browser web page.  
 install a customized app.  
@@ -181,7 +181,7 @@ Install.
 ### 7.3.2 Step 1. First access Mediawiki.  
   
 Open Mediawiki.  
-`http://192.168.60.9:8081`.  
+`http://192.168.60.9:8081`  
   
 First page :`setup the wiki first`.  
 Language:  
@@ -196,13 +196,13 @@ Identify this wiki:
 Database name:`my_wiki`.  
 User account for installation:  
 Database username:`wikiuser`.  
-Database password:`password`.  
+Database password:`641fqAB4d`.  
 Continue.  
 Database settings:  
 Use the same account as for installation.  
 Continue.  
 Name:  
-Name of wiki:`mybeautifulweb`.  
+Name of wiki:`Mybeautifulweb`.  
 Administrator account:  
 Your username: `adminwiki`.  
 Password (10 characters) :`as you want`.  
@@ -250,30 +250,33 @@ And allow uploads.
 $wgEnableUploads = true;  
 ```  
 ### 7.5 Upload LocalSettings.php.  
-`http://192.168.60.9`.  
+The interface changes frequently between versions, making it difficult to follow a procedure.  
+However, it's easy to find out how to create a folder and perform a upload.  
+  
+Open Zimaos.  
+`https://192.168.60.9`.  
   
 Click on File icon.  
 Then in Documents.  
-Right Click and choose  `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name:  `docker`  
-Not shared - Submit.  
 Then in `docker` folder.  
-Right Click and choose `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name: `files`.  
-Not shared - Submit.  
 Then in `files` folder.  
-Right Click and choose `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name: `mediawiki_1`.  
-Not shared - Submit.  
-Right Click and choose Uploads `LocalSettings.php` file.  
+Then in `mediawiki_1` folder.  
+Click `[î]` and  `Upload`, choose `Upload files` `LocalSettings.php` file.  
   
-You can modify  `LocalSettings.php` but not delete it.  
+You can modify `LocalSettings.php` but not delete it.  
   
+Return to the homepage, click to the left top `Back to Zima Dashboard`.  
   
 ## 7.6  Step 2. Second install mediawiki.  
   
 Open Zimaos.  
-`http://192.168.60.9`.  
+`https://192.168.60.9`.  
 Click on `Settings` from  `mediawiki_1 icon`.  
 Find Volumes parameters.  
 Click on `Add`.  
