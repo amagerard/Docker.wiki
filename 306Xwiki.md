@@ -1,9 +1,9 @@
-### [Docker/Home](./home) 
+### [Docker/Home](./home)  
 ### Zimaos.  
   
 |[1-Zimaos ](./301Zimaos)|[2- Portainer](./302Portainer)|[3- Drupal](./303Drupal)|[4- Joomla](./304Joomla)|[5-Wordpress](./305Wordpress)|  
 |:---|:---|:---|:---|:---|  
-|6-Xwiki|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)||  
+|6-Xwiki|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/zimaos.png)|  
 |[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
   
@@ -13,15 +13,14 @@ Xwiki is a collaborative platform and written in Java.
   
 This procedure is based on this example.  
   
-Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.2.5`  
-Zimaos version: `1.3.1-beta1`  
+Zimaos ip : `192.168.60.9/24`.  
+Zimaos version: `1.5.3`.  
   
   
   
 ## 6.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
@@ -171,35 +170,43 @@ and `33771` by  `33772`.
   
 Xwiki needs to give the ‹ grant all Privileges › authorizations to the xwiki user to create new schemas.  
   
-Edit init.sql with notepad, kate, gedit or another text editor  
+You don't need to use ubuntu file explorer or command line.  
+You can go through the Zimaos web GUI.  
+  
+Edit `init.sql` file with notepad, kate, gedit or another text editor  
 and save on your home.  
+  
 The contents of the init.sql file are:  
 ```  
 grant all privileges on *.* to xwiki@'%' identified by 'xwiki'  
 ```  
   
 ### 6.2.1 Upload init.sql.  
+  
+The interface changes frequently between versions, making it difficult to follow a procedure.  
+However, it's easy to find out how to create a folder and perform a upload.  
+  
 Open Zimaos.  
-`http://192.168.60.9`.  
+`https://192.168.60.9`.  
   
 Click on File icon.  
 Then in Documents.  
-Right Click and choose  `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name:  `docker`  
-Not shared - Submit.  
 Then in `docker` folder.  
-Right Click and choose  `Create New folder`.  
+Click `[+]` and choose  `New folder`.  
 Name: `files`.  
-Not shared - Submit.  
 Then in `files` folder.  
-Right Click and choose Uploads init.sql file.  
+Click `[î]` and  `Upload`, choose `Upload files` init.sql file.  
   
-you can modify  `init.sql` but not delete it.  
+You can modify  `init.sql` but not delete it.  
+  
+Return to the homepage, click to the left top `Back to Zima Dashboard`.  
   
 ### 6.2.2 install Xwiki.  
   
 Open Zimaos.  
-`http://192.168.60.9`  
+`https://192.168.60.9`  
 Click on the "+" which is located in the middle right of the browser web page.  
 install a customized app.  
 Click on right top who name "import".  
@@ -216,7 +223,7 @@ Install.
 On portainer, by default the volumes are marked Unused.  
   
 Open Portainer.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
