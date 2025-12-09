@@ -1,9 +1,9 @@
-### [Docker/Home](./home) 
+### [Docker/Home](./home)  
 ### Zimaos.  
   
 |[1-Zimaos ](./301Zimaos)|[2- Portainer](./302Portainer)|3- Drupal|[4- Joomla](./304Joomla)|[5-Wordpress](./305Wordpress)|  
 |:---|:---|:---|:---|:---|  
-|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)||  
+|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/zimaos.png)|  
 |[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
   
@@ -14,14 +14,13 @@ It is possible to create, manage and easily modify a website.
   
 This procedure is based on this example.  
   
-Zimaos ip : `192.168.60.9/24`  
-Zimaos version: `1.2.5`  
-Zimaos version: `1.3.1-beta1`  
+Zimaos ip : `192.168.60.9/24`.  
+Zimaos version: `1.5.3`.  
   
   
 ## 3.1 Create Network and Volumes with Portainer.  
 Open Portainer for create network and volumes.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
@@ -91,7 +90,7 @@ services:
                     memory: 2048M  
         environment:  
             - DRUPAL_DB_HOST=cnt_dpl_db_1  ## change  n of cnt_dpl_db_n  
-            - DRUPAL_DB_PASSWORD=password  ## Change password if you want  
+            - DRUPAL_DB_PASSWORD=641fqAB4d  ## Change password if you want  
         hostname: cnt_dpl_wb_1  ## change  n of cnt_dpl_wb_n  
         image: drupal:latest  
         links:  
@@ -116,7 +115,7 @@ services:
                 limits:  
                 memory: 2048M  
         environment:  
-            - MYSQL_ROOT_PASSWORD=password  # it is the same password DRUPAL_DB_PASSWORD  
+            - MYSQL_ROOT_PASSWORD=641fqAB4d  # it is the same password DRUPAL_DB_PASSWORD  
         hostname:  cnt_dpl_db_1 ## change  n of cnt_dpl_db_n  
         image: mariadb:latest  
         ports:  
@@ -145,7 +144,7 @@ x-casaos:
         custom: drupal_1 ## change  n  of drupal_n  
 ```  
 Open Zimaos .  
-`http://192.168.60.9`.  
+`https://192.168.60.9`.  
   
 Click on the "+" which is located in the middle right of the browser web page.  
 Install a customized app.  
@@ -168,7 +167,7 @@ On portainer, by default the volumes are marked Unused.
 This is a problem for Drupal.  
   
 Open Portainer.  
-`http://192.168.60.9:9000`  
+`https://192.168.60.9:9443`  
   
 Click on Environments Local.  
   
@@ -212,7 +211,7 @@ Save and continue.
 Database type : `MySQL,MariadB`  
 Database name : `cnt_dpl_db_1`  
 Database username : `root`  
-Database password: `password`  
+Database password: `641fqAB4d`  
 Advanced options.  
 Host: `172.18.0.1`  
 The ip host is the network net_dpl_1 gateway.  
@@ -220,7 +219,7 @@ The gateway is displayed in Portainer Networks.
 Port number: `33771`  
 Save and continue.  
   
-Site name: `mybeautifulweb`  
+Site name: `Mybeautifulweb`  
 site email addres: `as you want`  
 username: `as you want`  
 password: `as you want`  
