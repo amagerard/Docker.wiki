@@ -44,7 +44,7 @@ MASQUERADE  all  --  any    !net_wki_5  172.22.0.0/16        anywhere
 Or you can leave the default Ubuntu firewall.  
   
 ## 1.1 Casaos installation.  
-December 6, 2025, Casaos does not support Docker version 5.29.  
+December 6, 2025, Casaos does not support Docker version 29.1.  
   
 Open a terminal console.  
   
@@ -62,7 +62,7 @@ Add the repository to Apt sources.
   
 `apt update`  
   
- Find last docker version 5.28.  
+ Find last docker version 28.  
 `sudo apt list --all-versions docker-ce`  
   
 Example:  
