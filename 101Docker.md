@@ -28,9 +28,12 @@ Reboot  the server to apply.
 ## 1.2 Network configuration.  
 This procedure is based on this example.  
   
-Docker server ip :`192.168.60.55/24`  
-Your username: `teacher`  
-Your home directory:`/home/teacher`  
+Docker server ip :`192.168.60.55/24`.  
+Your username: `teacher`.  
+Your home directory:`/home/teacher`.  
+RedHat: 10_1.  
+Docker version: 29.1.1.  
+  
 ### 1.2.1  Change the name of the VM.  
 Modify or create the following files.  
 `vi /etc/hosts`  
