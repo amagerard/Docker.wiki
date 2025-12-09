@@ -1,9 +1,9 @@
-### [Docker/Home](./home)   
+### [Docker/Home](./home)  
 ### Zimaos.  
   
 |1-Zimaos|[2- Portainer](./302Portainer)|[3- Drupal](./303Drupal)|[4- Joomla](./304Joomla)|[5-Wordpress](./305Wordpress)|  
 |:---|:---|:---|:---|:---|  
-|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)||  
+|[6-Xwiki](./306Xwiki)|[7- Mediawiki](./307Mediawiki)|[8- Httpd](./308Httpd)|[Homepage](https://github.com/amagerard/Docker/blob/main/zimaos.png)|  
 |[Docker](./101Docker)|[Casaos](./201Casaos)|  
   
   
@@ -16,36 +16,40 @@ Management is mainly with the web interface.
 The zimaos team gives you root access but it is very limited.  
 I do not recommend modifying with the command line.  
   
+Zimaos is no longer free.  
+There are two versions, one free and one paid.  
+  
   
 This procedure is based on this example.  
   
-Zimaos ip : `192.168.60.9/24`  
-Zimaos version `1.2.5`.  
-Zimaos version: `1.3.1-beta1`.  
-Zimaos version: `1.4.0` (only update from  1.3.1-beta1 - Not tested directly from 1.4.0).  
-
+Zimaos ip : `192.168.60.9/24`.  
+Free version zimaos `1.5.3`.  
+Docker version: `27.5.1`.  
+Update December 9, 2025.  
+  
   
 ## 1.1 Zimaos  installation.  
 `https://github.com/IceWhaleTech/ZimaOS`.  
- 
-Please follow the creation of the USB key with BalenaEtcher under Ubuntu  
-or Debian with gui.  
+  
+`wget -c https://github.com/IceWhaleTech/ZimaOS/releases/download/1.5.3/zimaos-x86_64-1.5.3_installer.iso`  
+  
   
 ### 1.1.1 Creation of the Zimaos VM.  
-`Vmware workstation Pro version 17.5.2`.  
-Guest Operating System : `Debian 12 x 64bit`.  
+`Hyperviseur Proxmox`.  
+Guest Operating System : `Linux 6.x-2.6 kernel`.  
+Processor: `q35`  
 Firmware Type: `EFI`.  
-Hard disk : `40G SATA  or NVME`.  
+Hard disk : `40G` `SCSI`.  
 Network : `Bridge`.  
 Memory : `8G`.  
   
-First boot on firmware : `Power and Power on to the firmware`.  
-Plug your Usb Key : `Removable device and connected your usb key`.  
-Abrupt shutdown of the VM : `Power and Shutdown Guest`.  
-Second Boot on firmware : `Power and Power on to the firmware`.  
-Change boot order on disk first.  
-Choose to boot on the key.  
-Next is the Zimaos installation guide.  
+The installation is very easy.  
+The zimaos team gives you root access but it is very limited.  
+Root first access `CRTL Alt F2` avec SPICE.  
+Change Root password:`passwd` (Qwerty) and you have root.  
+Change keyboard: `loadkeys us` .  
+  
+For my example, the IP address is `http://192.168.60.9`  
   
   
 ### 1.1.2 First access.  
@@ -56,7 +60,10 @@ Username : `as you want`.
 Password and confirm password: `as you want`.  
 Create.  
 Start `Dashboard`.  
-This version is `1.3.1-beta1`.  
+This version is `1.5.3`.  
+  
+You can change the IP address manually.  
+I enabled https.  
   
 ## 1.2 How Zimaos works with apps.  
 Zimaos uses yaml scripts for custom mode.  
@@ -71,8 +78,4 @@ Because.. if you restart the installation from the graphical interface, this fil
 ## 1.3 Zimaos update.  
 You should not accept Zimaos updates without having made a complete backup of your VM.  
   
-## 1.4 root.  
-The default keyboard is qwerty.  
-Alt F2 for root access.  
-The command line to change keyboard is `loadkeys <Country> ( two characters) `.  
-Change `passwd root` first.  
+  
