@@ -1,5 +1,5 @@
 ### [Docker/Home](./home)  
-### Ubuntu/Casaos.  
+### Debian/Casaos.  
 | | | | | |  
 |:---|:---|:---|:---|:---|  
 |1-Casaos|[2- Portainer](./202Portainer)|[3- Drupal](./203Drupal)|[4- Joomla](./204Joomla)|[5-Wordpress](./205Wordpress)|  
