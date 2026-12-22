@@ -81,15 +81,27 @@ __No updates for CasaOS for a year__
   
   
 ## 1.3 Firewall.  
-Add a web rule, applicable only to your users.  
-Example:  
+Add a web rule, applicable only to your users.   
+Example: 
 Users subnet : `192.168.80.0/29`.  
-  
-`ufw allow IN from 192.168.80.0/29 to any  app 'WWW full'`  
-  
-[Go to Chapter "Docker/Firewall" to configure the firewall](./102Firewall).  
-  
-Add crontab line for ufw enable.  
+
+
+Add these rules to the firewall.  
+```  
+ufw allow IN from 192.168.80.0/29 to any  app 'WWW full'
+ufw allow in from 172.16.0.0/12 to 172.16.0.12/12  
+ufw allow out from 172.16.0.0/12 to 172.16.0.12/12  
+```  
+
+ Docker automatically modifies the host's network routing (iptables or nftables)    
+ to expose container ports, which bypasses standard firewall rules like UFW.  
+
+Check docker firewall.  
+`iptables -L DOCKER -n -v`   
+or  
+`iptables -L -n -v | grep DOCKER`   
+
+Add crontab line for ufw enable.   
 `vi /etc/crontab`  
 ```  
 # Program for each boot  
