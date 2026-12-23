@@ -267,7 +267,7 @@ Setup data Base Connection.
 Select the data base type: `MySQLi`  
 Enter the hostname, usually "localhost" or a name provided by your host: `cnt_jla_db_1`  
 Enter the database username you created or a username provided by your host : `root`  
-Enter the database password you created or a password provided by your host : `614fqAB4d`  
+Enter the database password you created or a password provided by your host : `641fqAB4d`  
 Enter the database name: `cnt_jla_db_1`  
 Install Joomla.  
   
